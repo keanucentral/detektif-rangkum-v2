@@ -1,0 +1,2605 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detektif Inti Cerita — Belajar Merangkum ASIMBA</title>
+  <style id="critical-preload-style">
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f9ff;
+      color: #1e293b;
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    svg {
+      max-width: 100%;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .hl-asi {
+      background-color: #fef08a;
+      border-bottom: 3px solid #eab308;
+      color: #713f12;
+      border-radius: 6px;
+      padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hl-m {
+      background-color: #bae6fd;
+      border-bottom: 3px solid #0284c7;
+      color: #0c4a6e;
+      border-radius: 6px;
+      padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hl-ba {
+      background-color: #bbf7d0;
+      border-bottom: 3px solid #16a34a;
+      color: #14532d;
+      border-radius: 6px;
+      padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hl-extra {
+      text-decoration: line-through;
+      text-decoration-color: #f43f5e;
+      text-decoration-thickness: 2px;
+      color: #94a3b8;
+    }
+    .seg-btn {
+      cursor: pointer;
+      transition: all 0.16s ease;
+      border-radius: 6px;
+      padding: 2px 3px;
+    }
+    .seg-btn:hover {
+      background-color: rgba(241, 245, 249, 0.95);
+    }
+    .seg-reading {
+      background-color: #fde68a !important;
+      color: #78350f !important;
+      box-shadow: 0 0 0 2px #f59e0b;
+      border-radius: 6px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    @keyframes toastBounce {
+      0% { transform: translate(-50%, -26px) scale(0.9); opacity: 0; }
+      65% { transform: translate(-50%, 5px) scale(1.02); opacity: 1; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .toast-enter {
+      animation: toastBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastProgress {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .toast-timer-bar {
+      animation: toastProgress 1.8s linear forwards;
+    }
+    .para-reading {
+      background-color: rgba(254, 243, 199, 0.65);
+      border-left: 4px solid #f59e0b;
+      padding-left: 0.75rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    .order-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    @keyframes pulseGlowBtn {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(79, 70, 229, 0.55), 0 0 26px rgba(99, 102, 241, 0.35);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 22px rgba(79, 70, 229, 0.9), 0 0 38px rgba(129, 140, 248, 0.65);
+      }
+    }
+    .btn-glow-pulse {
+      animation: pulseGlowBtn 1.6s infinite ease-in-out;
+    }
+    @keyframes urgentCountdownBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1.45) rotate(-3deg);
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.95), 0 0 22px rgba(220, 38, 38, 0.85);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(1.65) rotate(-5deg);
+        text-shadow: 0 0 18px rgba(248, 113, 113, 1), 0 0 30px rgba(239, 68, 68, 0.95);
+      }
+    }
+    .timer-urgent-overflow {
+      display: inline-block;
+      font-style: italic;
+      font-weight: 900;
+      color: #dc2626;
+      z-index: 40;
+      position: relative;
+      animation: urgentCountdownBlink 0.55s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-sky-50/70 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Floating Notification Toast -->
+  <div id="floatingToast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-white rounded-2xl shadow-xl border-2 border-sky-200 overflow-hidden">
+    <div class="p-3.5 flex items-start gap-3">
+      <span id="toastIcon" class="text-xl shrink-0 mt-0.5">🔔</span>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <p id="toastTitle" class="font-display font-bold text-sm sm:text-base text-slate-800 truncate">Info Detektif</p>
+          <button type="button" onclick="hideNotification()" aria-label="Tutup notifikasi" class="text-slate-400 hover:text-slate-700 text-sm font-bold px-1.5 py-0.5 rounded-lg">✕</button>
+        </div>
+        <p id="toastMsg" class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-snug"></p>
+      </div>
+    </div>
+    <div class="h-1 bg-slate-100 w-full">
+      <div id="toastBar" class="h-full bg-sky-500"></div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-sky-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">Detektif Inti Cerita</h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Mencari <span class="text-amber-600 font-extrabold">ASI</span> • <span class="text-sky-600 font-extrabold">M</span> • <span class="text-emerald-600 font-extrabold">BA</span> lalu Susun Rangkuman</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="sfxToggleBtn" onclick="toggleSfx()" title="Nyalakan/Matikan Efek Suara"
+          class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+          <span id="sfxIcon">🔊</span>
+          <span class="hidden sm:inline">Efek</span>
+        </button>
+
+        <button type="button" id="ttsToggleBtn" onclick="toggleTts()" title="Nyalakan/Matikan Suara Pembaca"
+          class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+          <span id="ttsIcon">🗣️</span>
+          <span class="hidden sm:inline">Suara</span>
+        </button>
+
+        <div class="bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-800 font-bold text-xs sm:text-sm">
+          <span>⭐</span>
+          <span id="totalScore">0 Poin</span>
+        </div>
+        <button type="button" onclick="toggleGuideModal(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl transition cursor-pointer">
+          ❓ Rumus
+        </button>
+
+        <!-- Countdown Timer in Top-Right Corner -->
+        <div id="topTimerBadge" title="Sisa Waktu Misi" class="relative overflow-visible bg-amber-100 border-2 border-amber-400 text-amber-950 font-display font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm shadow-sm">
+          <span>⏱️</span>
+          <span id="topTimerDisplay" class="inline-block">120s</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
+
+    <!-- ASIMBA Quick Reference Strip -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Kamus Detektif ASIMBA</span>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Rumus: ASI + M + BA = Rangkuman Utuh!</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="bg-amber-400 text-amber-950 font-display font-bold text-xs px-2 py-1 rounded-lg shrink-0">ASI</span>
+          <div>
+            <p class="font-bold text-sm text-amber-950">Apa &amp; Siapa</p>
+            <p class="text-xs text-amber-800">Tokoh utama atau topik yang dibahas.</p>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="bg-sky-500 text-white font-display font-bold text-xs px-2 py-1 rounded-lg shrink-0">M</span>
+          <div>
+            <p class="font-bold text-sm text-sky-950">Mengapa</p>
+            <p class="text-xs text-sky-800">Masalah, penyebab, atau alasan kejadian.</p>
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="bg-emerald-500 text-white font-display font-bold text-xs px-2 py-1 rounded-lg shrink-0">BA</span>
+          <div>
+            <p class="font-bold text-sm text-emerald-950">Bagaimana Akhirnya</p>
+            <p class="text-xs text-emerald-800">Penyelesaian, cara mengatasi, atau hasil akhir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Selector Tabs (100 Cerita Acak) -->
+    <section class="space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pilih Misi Bacaan (100 Cerita Acak • 4 Paragraf Utuh):</p>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shuffleAndReloadAllStories()" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-full transition cursor-pointer">
+            🔀 Acak Ulang Cerita
+          </button>
+          <span id="storyCounterBadge" class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-full">Misi 1 / 100</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-44 overflow-y-auto pr-1 p-1.5 bg-slate-100/70 rounded-2xl border border-slate-200/80" id="storyTabs">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- STEP 1: Interactive Highlighter -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-2.5 py-1 rounded-lg mb-1">LANGKAH 1 • STABILO INTI CERITA</span>
+          <h2 id="storyTitle" class="text-xl sm:text-2xl font-bold text-slate-800">Judul Bacaan</h2>
+          <p id="storyMeta" class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Kategori bacaan • 4 Paragraf Utuh</p>
+        </div>
+        <span id="missionLockedBadge" class="hidden text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-xl">
+          🔒 Misi Selesai &amp; Terkunci
+        </span>
+      </div>
+
+      <!-- Highlighter Tool Palette -->
+      <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs sm:text-sm font-bold text-slate-700">1. Pilih warna stabilo, lalu klik bagian teks yang sesuai (salah memilih: <span class="text-rose-600 font-extrabold">-10 Poin &amp; -5 Detik</span>):</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" id="btn-asi" onclick="selectTool('asi')" class="tool-btn ring-2 ring-amber-500 bg-amber-100 text-amber-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h9l3-3"/>
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+            </svg>
+            <span>ASI (Apa/Siapa)</span>
+          </button>
+          <button type="button" id="btn-m" onclick="selectTool('m')" class="tool-btn bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h9l3-3"/>
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+            </svg>
+            <span>M (Mengapa)</span>
+          </button>
+          <button type="button" id="btn-ba" onclick="selectTool('ba')" class="tool-btn bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h9l3-3"/>
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+            </svg>
+            <span>BA (Bagaimana Akhirnya)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reading Passage Box with Speaker Button & Story Illustration -->
+      <div class="bg-amber-50/40 border-2 border-amber-200/70 rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/60">
+          <span id="passageHeaderLabel" class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+            <span>📖</span> Teks Bacaan (4 Paragraf Utuh)
+          </span>
+          <button type="button" id="readStoryBtn" onclick="toggleReadStory()"
+            class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <span id="readStoryIcon">🔊</span>
+            <span id="readStoryLabel">Bacakan Cerita</span>
+          </button>
+        </div>
+
+        <!-- Visualisasi Gambaran Cerita (Dynamic SVG Storybook Illustration) -->
+        <div id="storyIllustrationContainer" class="w-full rounded-2xl overflow-hidden border border-amber-200/80 bg-white shadow-sm">
+          <!-- Rendered dynamically per story -->
+        </div>
+
+        <div id="passageContainer" class="text-base sm:text-lg leading-relaxed text-slate-800 space-y-4">
+          <!-- Interactive text segments rendered here -->
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="highlightFeedback" class="hidden rounded-xl p-3.5 text-sm font-bold flex items-center gap-2.5 animate-pop"></div>
+
+      <!-- Live ASIMBA Summary Map -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500">Peta Temuan Inti Cerita</h3>
+          <span id="foundCounter" class="text-xs font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">0 / 3 Ditemukan</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200">
+            <span class="font-extrabold text-amber-700 block mb-1">ASI — Apa &amp; Siapa:</span>
+            <p id="found-asi" class="text-slate-400 italic">Belum distabilo...</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-sky-200">
+            <span class="font-extrabold text-sky-700 block mb-1">M — Mengapa:</span>
+            <p id="found-m" class="text-slate-400 italic">Belum distabilo...</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-emerald-200">
+            <span class="font-extrabold text-emerald-700 block mb-1">BA — Bagaimana Akhirnya:</span>
+            <p id="found-ba" class="text-slate-400 italic">Belum distabilo...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Vertical Auto-Sorted Order Selection Cards (1 = Top, 2 = Middle, 3 = Bottom) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-indigo-100 text-indigo-800 font-extrabold text-xs px-2.5 py-1 rounded-lg mb-1">LANGKAH 2 • UJI PEMAHAMAN RANGKUMAN</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Pilih Urutan Kartu 1, 2, dan 3 (ASI → M → BA)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+            Pilih nomor urutan <span class="text-indigo-700 font-extrabold">1 (ASI)</span>, <span class="text-indigo-700 font-extrabold">2 (M)</span>, dan <span class="text-indigo-700 font-extrabold">3 (BA)</span> pada tiap kartu. Kartu otomatis tersusun: <strong>Urutan 1 di atas, Urutan 2 di tengah, dan Urutan 3 di paling bawah</strong>!
+          </p>
+        </div>
+        <div class="flex items-center gap-2 overflow-visible">
+          <div id="timerBadge" class="relative overflow-visible bg-amber-100 border border-amber-300 text-amber-900 font-display font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
+            <span>⏱️</span>
+            <span id="dndTimerDisplay" class="inline-block">120 detik</span>
+          </div>
+          <button type="button" id="resetDndBtn" onclick="resetDndPuzzle()" class="text-xs font-bold text-slate-600 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer" title="Mengulang misi mengurangi 20 poin">
+            🔄 Ulangi Misi (-20)
+          </button>
+        </div>
+      </div>
+
+      <!-- Auto-Sorted Vertical Stack Area -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. Ketuk Nomor Urutan (1, 2, atau 3) pada Tiap Kartu Teks</span>
+          <span class="text-xs font-bold text-indigo-600">Auto-Sort: Atas = 1 (ASI) • Tengah = 2 (M) • Bawah = 3 (BA)</span>
+        </div>
+        <div id="dndSingleRow" class="flex flex-col gap-3">
+          <!-- 3 colorless auto-sorted order cards rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Check Action & Feedback -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-1">
+        <button type="button" id="checkDndBtn" onclick="checkDndOrder()"
+          class="btn-glow-pulse bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-700 text-white font-display font-bold px-6 py-3.5 rounded-2xl transition flex items-center gap-2.5 text-sm sm:text-base cursor-pointer">
+          <span>✨</span>
+          <span>Periksa ASI-M-BA!</span>
+        </button>
+
+        <span class="text-xs font-semibold text-slate-400">Benar = otomatis lanjut misi berikutnya • Poin minus = Game Over</span>
+      </div>
+
+      <div id="dndFeedback" class="hidden rounded-2xl p-4 border-2 space-y-2 animate-pop"></div>
+    </section>
+
+  </main>
+
+  <!-- Formula Guide Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-xl animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-slate-800">🧭 Cara Kerja Detektif Inti Cerita</h3>
+        <button type="button" onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 cursor-pointer">✕</button>
+      </div>
+      <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+        <li><strong>Baca atau Dengarkan 3–4 Paragraf:</strong> Letak <strong>ASI</strong>, <strong>M</strong>, dan <strong>BA</strong> bisa muncul di paragraf mana saja secara acak!</li>
+        <li><strong>Stabilo 3 Inti (ASIMBA):</strong> Tandai <strong>ASI</strong> (Apa/Siapa), <strong>M</strong> (Mengapa), dan <strong>BA</strong> (Bagaimana Akhirnya). Stabilo otomatis pindah ke warna berikutnya saat benar.</li>
+        <li><strong>Pilih Urutan Kartu 1, 2, 3:</strong> Di Langkah 2, ketuk angka <strong>1</strong> (Atas/ASI), <strong>2</strong> (Tengah/M), dan <strong>3</strong> (Bawah/BA). Kartu otomatis tersusun ulang!</li>
+        <li><strong>Hati-hati Poin Minus:</strong> Salah memilih mengurangi <strong>10 poin</strong> dan <strong>5 detik</strong>. Mengulang misi di Langkah 2 mengurangi <strong>20 poin</strong>. Jika total poin minus, permainan otomatis berakhir!</li>
+      </ol>
+      <button type="button" onclick="toggleGuideModal(false)" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl transition cursor-pointer">
+        Siap Berlatih! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal (Ketika Poin Minus) -->
+  <div id="gameOverModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border-2 border-rose-300 text-center animate-pop">
+      <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+        💥
+      </div>
+      <div class="space-y-1.5">
+        <span class="inline-block bg-rose-100 text-rose-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Permainan Berakhir</span>
+        <h3 class="text-2xl font-bold text-slate-800">Poin Kamu Minus!</h3>
+        <p id="gameOverScoreText" class="text-base font-extrabold text-rose-600">Skor Akhir: -10 Poin</p>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+          Karena total poinmu berada di bawah nol (minus), permainan otomatis berakhir. Yuk, mulai ulang dan lebih teliti membaca setiap paragraf!
+        </p>
+      </div>
+      <button type="button" onclick="restartWholeGame()" class="w-full bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-700 hover:to-orange-700 text-white font-display font-bold py-3.5 px-5 rounded-2xl shadow-lg transition cursor-pointer text-sm sm:text-base">
+        🔄 Mulai Permainan Baru
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 2. 100 CERITA ACAK (4 PARAGRAF UTUH TANPA PENGULANGAN) & VISUALISASI
+    // =========================================================
+    const STORY_SEEDS = [
+      {
+        title: "Kebun Sayur Kelas Lima",
+        category: "Lingkungan Sekolah",
+        scene: "garden",
+        asi: "Siswa kelas lima SD Harapan menanam kangkung dan bayam di kebun belakang sekolah.",
+        m: "Tanaman mereka mulai layu karena saluran air tersumbat daun kering dan lupa disiram saat libur.",
+        ba: "Akhirnya mereka membuat jadwal piket siram bergiliran sehingga sayur tumbuh subur dan siap dipanen.",
+        paraExtras: [
+          [
+            "Pagi itu udara terasa sejuk dan burung pipit berkicau riang di dahan pohon mangga dekat pagar.",
+            "Bu Guru membawa papan nama kecil berbahan kayu bekas untuk menandai setiap petak tanah."
+          ],
+          [
+            "Di pojok kebun terdapat rak bambu tempat menyimpan sekop mini, gembor hijau, dan sarung tangan kain.",
+            "Saat jam istirahat, beberapa adik kelas sering mengintip dari jendela untuk melihat perkembangan tunas muda."
+          ],
+          [
+            "Tanah di sekitar bedengan tampak kering kecokelatan saat mereka datang pada hari Senin pagi.",
+            "Beberapa helai daun bayam yang tadinya segar mulai menguning dan terkulai lemah."
+          ],
+          [
+            "Dua minggu kemudian, hamparan daun hijau segar menghiasi halaman belakang sekolah dengan indah.",
+            "Hasil panen pertama rencananya akan dimasak bersama untuk acara makan sehat kelas."
+          ]
+        ]
+      },
+      {
+        title: "Perpustakaan Mini di Teras",
+        category: "Literasi & Hobi",
+        scene: "library",
+        asi: "Raka dan adiknya Sinta membuka sudut baca gratis berisi buku cerita di teras rumah.",
+        m: "Awalnya pengunjung sepi karena buku-buku masih bercampur berantakan dan belum diberi label kategori.",
+        ba: "Setelah mereka menata rak sesuai tema serta menghias papan pengumuman, anak-anak tetangga ramai datang membaca.",
+        paraExtras: [
+          [
+            "Teras rumah mereka dicat biru muda dengan dua tikar pandan yang digelar rapi di lantai.",
+            "Sebagian besar buku bergambar itu adalah koleksi lama Raka yang masih tersampul plastik bening."
+          ],
+          [
+            "Di dekat pintu tergantung lonceng angin dari kerang laut yang berbunyi pelan setiap tertiup angin sore.",
+            "Ibu sering menyajikan air putih dingin di teko kaca agar para pembaca kecil merasa nyaman."
+          ],
+          [
+            "Anak-anak yang sempat mampir kebingungan saat mencari buku dongeng atau ensiklopedia hewan.",
+            "Tumpukan majalah anak dan komik sains masih tercampur dalam satu keranjang plastik besar."
+          ],
+          [
+            "Kini setiap sore terdengar tawa ceria anak-anak yang saling bertukar cerita tentang buku favorit mereka.",
+            "Raka juga menyediakan buku catatan peminjaman sederhana agar koleksi bacaan tetap terjaga rapi."
+          ]
+        ]
+      },
+      {
+        title: "Sepeda Rantai Putus",
+        category: "Kemandirian",
+        scene: "bike",
+        asi: "Dimas mengayuh sepeda birunya menuju lapangan desa untuk berlatih sepak bola bersama teman-teman.",
+        m: "Di tengah tanjakan jalan berkerikil, rantai sepedanya terlepas karena baut penahan roda kendur.",
+        ba: "Dimas mendorong sepedanya ke bengkel Pak Hendra, lalu belajar memasang rantai hingga bisa kembali berlatih tepat waktu.",
+        paraExtras: [
+          [
+            "Sepatu bola putih miliknya ia gantungkan di setang sepeda menggunakan tali sepatu yang diikat kuat.",
+            "Sinar matahari sore memantul keemasan di atas sawah hijau yang terbentang di sisi kiri jalan."
+          ],
+          [
+            "Di warung pinggir jalan, beberapa warga tampak sedang menyeruput teh hangat sambil berbincang santai.",
+            "Tas olahraga di punggung Dimas berisi botol minum biru dan handuk kecil bermotif garis-garis."
+          ],
+          [
+            "Pedal sepedanya tiba-tiba berputar kosong disertai bunyi gemerincing besi yang cukup keras.",
+            "Dimas segera menarik tuas rem dan menepi ke pinggir jalan agar tidak mengganggu pengendara lain."
+          ],
+          [
+            "Pak Hendra dengan sabar menunjukkan cara mengencangkan baut menggunakan kunci pas ukuran dua belas.",
+            "Sesampainya di lapangan, Dimas masih sempat mengikuti pemanasan bersama seluruh anggota timnya."
+          ]
+        ]
+      },
+      {
+        title: "Lomba Layang-Layang Nusantara",
+        category: "Kreativitas",
+        scene: "kite",
+        asi: "Tim kreatif SD Pelita merancang layang-layang berbentuk burung garuda untuk lomba tingkat kecamatan.",
+        m: "Saat uji coba pertama, layang-layang terus menukik jatuh karena rangka bambu sisi kanan terlalu berat.",
+        ba: "Mereka meraut ulang bilah bambu agar seimbang dan menambahkan ekor pita, sehingga layangan terbang tinggi memenangkan lomba.",
+        paraExtras: [
+          [
+            "Kertas minyak berwarna merah, kuning, dan emas dibeli di toko alat tulis dekat pasar tradisional.",
+            "Setiap anggota tim berbagi tugas mulai dari memotong pola sayap hingga mengelem bagian ekor."
+          ],
+          [
+            "Lapangan rumput di tepi sungai menjadi tempat favorit anak-anak berlatih setiap akhir pekan.",
+            "Angin kemarau berembus cukup kencang sehingga dedaunan kelapa di kejauhan tampak melambai-lambai."
+          ],
+          [
+            "Gulungan benang sudah ditarik sejauh puluhan meter, namun layangan selalu berputar miring ke arah kanan.",
+            "Beberapa penonton yang sedang berteduh di bawah pohon ikut memberikan saran kepada mereka."
+          ],
+          [
+            "Pada hari perlombaan, layang-layang garuda itu melayang gagah membelah langit biru tanpa goyah sedikit pun.",
+            "Piala juara pertama mereka serahkan kepada kepala sekolah dengan perasaan bangga."
+          ]
+        ]
+      },
+      {
+        title: "Misi Menyelamatkan Anak Kucing",
+        category: "Kepedulian Hewan",
+        scene: "cat",
+        asi: "Nadia mendengar suara mengeong lemah dari selokan kering di belakang pasar buah.",
+        m: "Seekor anak kucing belang terjebak di celah batu yang sempit dan ketakutan melihat keramaian orang.",
+        ba: "Nadia meminta bantuan penjaga keamanan membawa senter dan kardus, lalu berhasil mengangkat kucing itu dengan selamat.",
+        paraExtras: [
+          [
+            "Hari itu Nadia sedang menemani nenek membeli tepung beras, gula merah, dan jeruk segar.",
+            "Aroma buah matang tercium semerbak dari deretan lapak pedagang di bagian depan pasar."
+          ],
+          [
+            "Di atas atap seng pasar, beberapa ekor burung merpati terlihat beristirahat dengan tenang.",
+            "Nadia berhenti melangkah ketika telinganya menangkap bunyi lirih di dekat tumpukan peti kayu."
+          ],
+          [
+            "Kucing mungil berbulu belang itu memiliki empat ujung kaki berwarna putih seperti memakai kaus kaki.",
+            "Setiap kali Nadia mengulurkan tangan, hewan kecil tersebut justru mundur semakin dalam ke sudut gelap."
+          ],
+          [
+            "Setelah berhasil dievakuasi, kucing kecil itu diberi minum air hangat dan sedikit potongan ikan rebus.",
+            "Nenek tersenyum bangga melihat keberanian dan kasih sayang Nadia terhadap hewan malang tersebut."
+          ]
+        ]
+      },
+      {
+        title: "Eksperimen Gunung Berapi Mini",
+        category: "Sains Seru",
+        scene: "volcano",
+        asi: "Kelompok belajar Bima membuat model gunung berapi dari bubur kertas untuk pameran sains sekolah.",
+        m: "Percobaan letusan pertama gagal mengeluarkan busa karena takaran soda kue terlalu sedikit dibanding airnya.",
+        ba: "Mereka mencatat ulang perbandingan cuka dan soda kue dengan teliti sehingga letusan busa merah berhasil memukau juri.",
+        paraExtras: [
+          [
+            "Meja pameran dihias taplak kertas cokelat serta miniatur pohon pinus dari spons hijau.",
+            "Bima mengenakan kacamata pelindung bening agar tampak seperti ilmuwan laboratorium sungguhan."
+          ],
+          [
+            "Di sebelah stan mereka, kelompok lain sedang memamerkan kincir angin mini dari botol plastik bekas.",
+            "Para orang tua murid datang membawa kamera ponsel untuk mengabadikan karya kreatif anak-anak."
+          ],
+          [
+            "Cairan pewarna merah hanya menggenang di dasar kawah botol plastik tanpa meluap ke lereng gunung.",
+            "Wajah anggota kelompok sempat terlihat cemas karena jadwal penilaian juri tinggal setengah jam lagi."
+          ],
+          [
+            "Ketika juri tiba di meja mereka, busa merah menyala meluap lembut menuruni sisi gunung kertas.",
+            "Tepuk tangan meriah pun menggema di seluruh aula pameran sains hari itu."
+          ]
+        ]
+      },
+      {
+        title: "Bank Sampah Cilik",
+        category: "Lingkungan",
+        scene: "recycle",
+        asi: "Warga cilik RT 04 mendirikan bank sampah untuk mengumpulkan botol plastik dan kardus bekas.",
+        m: "Gudang penyimpanan cepat penuh dan bau karena beberapa botol masih menyisakan minuman manis.",
+        ba: "Pengurus membuat aturan mencuci dan memipihkan botol sebelum disetor sehingga gudang rapi dan hasil tabungan meningkat.",
+        paraExtras: [
+          [
+            "Setiap hari Minggu pagi, anak-anak datang membawa karung kecil sambil berjalan beriringan.",
+            "Sebuah timbangan gantung berwarna biru dipasang di bawah pohon jambu depan balai warga."
+          ],
+          [
+            "Buku tabungan sampah dibuat dari kertas karton kuning dengan stempel bergambar daun hijau.",
+            "Sebagian uang hasil penjualan rencananya dipakai untuk membeli bola voli dan raket bulu tangkis baru."
+          ],
+          [
+            "Kerumunan semut mulai berdatangan ke sudut gudang yang dipenuhi tumpukan botol plastik menggembung.",
+            "Ruang penyimpanan yang sempit tidak lagi mampu menampung setoran kardus pada pekan ketiga."
+          ],
+          [
+            "Dengan botol yang sudah bersih dan pipih, kapasitas gudang menjadi tiga kali lebih lega dari sebelumnya.",
+            "Ketua RT memuji kedisiplinan anak-anak dalam menjaga kebersihan lingkungan sekitar."
+          ]
+        ]
+      },
+      {
+        title: "Kue Bolu Ulang Tahun Ibu",
+        category: "Keluarga",
+        scene: "baking",
+        asi: "Tania dan kakaknya Bayu diam-diam memanggang kue bolu cokelat sebagai kejutan ulang tahun ibu.",
+        m: "Adonan kue sempat tidak mengembang sempurna karena pintu oven dibuka terlalu cepat sebelum matang.",
+        ba: "Mereka berkonsultasi dengan tante melalui telepon dan mengulang adonan sesuai timer hingga bolu lembut siap dihias.",
+        paraExtras: [
+          [
+            "Dapur kecil mereka dipenuhi aroma vanila dan cokelat bubuk yang sangat menggugah selera.",
+            "Tania sudah menyiapkan buah stroberi segar serta taburan meses warna-warni di atas piring putih."
+          ],
+          [
+            "Jam dinding di ruang makan menunjukkan pukul empat sore saat mereka mulai mengocok telur dan gula.",
+            "Kartu ucapan dari kertas lipat berbentuk hati telah mereka sembunyikan di dalam laci meja."
+          ],
+          [
+            "Bagian tengah kue tampak kempes dan padat ketika Bayu mengeluarkannya dari loyang aluminium.",
+            "Mereka sempat khawatir kejutan spesial itu akan gagal sebelum ibu pulang bekerja."
+          ],
+          [
+            "Tepat saat ibu membuka pintu rumah, lampu ruang makan menyala bersama lagu ulang tahun yang hangat.",
+            "Ibu memeluk kedua anaknya dengan mata berbinar melihat kue buatan tangan mereka sendiri."
+          ]
+        ]
+      },
+      {
+        title: "Peta Harta Karun Pramuka",
+        category: "Kepramukaan",
+        scene: "scout",
+        asi: "Regu Elang mengikuti kegiatan penjelajahan alam menggunakan kompas dan peta sandi.",
+        m: "Mereka sempat salah mengambil persimpangan jalan setapak karena keliru membaca arah mata angin pada kompas.",
+        ba: "Ketua regu mengajak anggota berhenti sejenak mencocokkan tanda alam dan peta sehingga berhasil menemukan pos akhir.",
+        paraExtras: [
+          [
+            "Setiap anggota regu membawa tongkat kayu, tali simpul, dan peluit yang dikalungkan di leher.",
+            "Bendera regu berwarna merah tua berkibar pelan setiap kali mereka melangkah bersama."
+          ],
+          [
+            "Jalan setapak di pinggir hutan pinus terasa empuk karena tertutup lapisan daun kering.",
+            "Di dekat jembatan bambu mengalir sungai jernih dengan batu-batu sungai yang licin."
+          ],
+          [
+            "Jalur yang mereka lalui justru berakhir di kebun singkong milik warga tanpa tanda pita penunjuk.",
+            "Matahari mulai condong ke barat sementara catatan sandi di pos ketiga belum juga ditemukan."
+          ],
+          [
+            "Berkat ketenangan dan kerja sama tim, mereka tiba di lapangan perkemahan tepat sebelum bel penutup berbunyi.",
+            "Kakak pembina memberikan lencana penghargaan atas ketelitian Regu Elang dalam membaca peta."
+          ]
+        ]
+      },
+      {
+        title: "Akuarium Mini di Ruang Kelas",
+        category: "Sains & Alam",
+        scene: "aquarium",
+        asi: "Murid kelas empat merawat lima ekor ikan gupi di dalam akuarium kaca di sudut ruang kelas.",
+        m: "Air akuarium cepat berubah keruh karena beberapa anak terlalu banyak menaburkan pelet makanan ikan.",
+        ba: "Mereka memasang takaran sendok kecil dan jadwal memberi makan dua kali sehari agar air tetap jernih serta ikan sehat.",
+        paraExtras: [
+          [
+            "Dasar akuarium dihiasi kerikil putih, kerang kecil, dan tanaman air hijau yang bergoyang lembut.",
+            "Cahaya matahari dari jendela membuat sisik ikan gupi tampak berkilau warna-warni."
+          ],
+          [
+            "Sebuah poster tentang daur hidup ikan ditempel di dinding tepat di atas meja akuarium.",
+            "Saat bel pulang berbunyi, siswa piket selalu memeriksa pompa udara sebelum menutup pintu kelas."
+          ],
+          [
+            "Sisa butiran pakan yang tidak termakan mengendap di dasar kerikil dan menimbulkan bau amis.",
+            "Ikan-ikan kecil itu pun mulai berenang lambat di permukaan air untuk mencari udara segar."
+          ],
+          [
+            "Setelah air diganti sebagian dan porsi makan diatur tertib, ikan gupi kembali berenang lincah.",
+            "Sudut sains kelas empat kini menjadi tempat favorit murid-murid saat waktu istirahat."
+          ]
+        ]
+      }
+    ];
+
+    const NAMES_POOL = ["Ardi", "Salsa", "Fajar", "Lina", "Gibran", "Nayla", "Bagas", "Klara", "Rendi", "Putri", "Daffa", "Mila", "Zaki", "Ayu", "Tito", "Hana", "Rizky", "Vina", "Ilham", "Citra"];
+    const PLACES_POOL = ["SD Nusantara", "SD Merdeka", "SD Cendekia", "SD Tunas Bangsa", "Desa Sukamaju", "Kampung Pelangi", "Taman Kota", "Balai Pemuda", "SD Bintang Timur", "SD Karya Mulia"];
+    const DYNAMIC_THEMES = [
+      {
+        cat: "Lingkungan",
+        scene: "river",
+        titleFmt: (n) => `Aksi Bersih Sungai Bersama ${n}`,
+        asiFmt: (n, p) => `${n} bersama teman-teman ${p} mengadakan kerja bakti membersihkan tepi sungai kecil.`,
+        mFmt: () => "Sampah plastik banyak tersangkut di bebatuan karena kurangnya tempat sampah di sekitar jembatan.",
+        baFmt: () => "Akhirnya mereka memasang tiga tempat sampah pilah dari drum bekas sehingga aliran air kembali lancar dan bersih.",
+        paraExtras: [
+          [
+            "Pagi itu kabut tipis masih menyelimuti perbukitan hijau di ujung wilayah mereka.",
+            "Mereka mengenakan sarung tangan karet kuning dan sepatu bot agar kaki tetap aman."
+          ],
+          [
+            "Beberapa warga sekitar ikut membawakan pisang rebus dan minuman jahe hangat sebagai penyemangat.",
+            "Papan imbauan bertuliskan cinta lingkungan telah dicat dengan warna biru dan hijau cerah."
+          ],
+          [
+            "Setiap kali hujan deras turun, kantong kresek dan botol bekas selalu menumpuk di pinggir tanggul.",
+            "Aliran air menjadi tersendat sehingga ikan-ikan kecil sulit berenang dengan bebas."
+          ],
+          [
+            "Kini tepian sungai tampak asri dan warga mulai terbiasa membuang sampah pada tempat yang tersedia.",
+            "Anak-anak pun senang melihat air sungai kembali jernih memantulkan warna langit biru."
+          ]
+        ]
+      },
+      {
+        cat: "Teknologi & Belajar",
+        scene: "robot",
+        titleFmt: (n) => `Robot Kardus Karya ${n}`,
+        asiFmt: (n, p) => `${n} merakit robot lengan sederhana dari kardus dan suntikan air untuk pameran ${p}.`,
+        mFmt: () => "Lengan robot tidak mau terangkat karena selang air penghubungnya bocor di bagian sambungan.",
+        baFmt: () => "Ia melapisi sambungan selang dengan lem tahan air dan isolasi kuat hingga robot mampu mengangkat gelas kertas.",
+        paraExtras: [
+          [
+            "Meja belajarnya dipenuhi gunting tumpul, penggaris besi, dan potongan kardus bekas paket.",
+            "Buku panduan eksperimen hidraulik terbuka lebar di dekat lampu belajar berwarna putih."
+          ],
+          [
+            "Adik kecilnya duduk di samping meja sambil memperhatikan setiap gerakan dengan rasa ingin tahu besar.",
+            "Cat poster berwarna perak dipilih agar permukaan kardus terlihat berkilau seperti logam asli."
+          ],
+          [
+            "Setiap kali piston suntikan ditekan, tetesan air justru keluar membasahi papan alas kardus.",
+            "Tenaga dorong air menjadi terlalu lemah untuk menggerakkan penjepit di ujung lengan robot."
+          ],
+          [
+            "Saat hari pameran tiba, pengunjung bersorak kagum melihat robot kardus itu memindahkan gelas dengan mulus.",
+            "Guru pembimbing memuji ketekunan dan semangat pantang menyerah yang ditunjukkan selama percobaan."
+          ]
+        ]
+      },
+      {
+        cat: "Olahraga & Kerja Sama",
+        scene: "sports",
+        titleFmt: (n, p) => `Estafet Persahabatan ${p}`,
+        asiFmt: (n, p) => `${n} dan tim lari estafet ${p} berlatih keras menjelang pekan olahraga pelajar.`,
+        mFmt: () => "Tongkat estafet sering terjatuh saat pergantian pelari karena tempo lari antaranggota belum serempak.",
+        baFmt: () => "Pelatih melatih kode aba-aba suara dan posisi tangan sehingga tim mereka finis tercepat tanpa menjatuhkan tongkat.",
+        paraExtras: [
+          [
+            "Garis lintasan lari di lapangan baru saja ditaburi kapur putih agar batas jalur tampak jelas.",
+            "Bendera kecil berwarna kuning dan merah berkibar riang di sepanjang pinggir lapangan."
+          ],
+          [
+            "Botol air minum berjejer rapi di bawah tenda biru tempat seluruh peserta beristirahat.",
+            "Suara peluit pelatih terdengar nyaring mengiringi langkah kaki para pelari cilik."
+          ],
+          [
+            "Pelari berikutnya kerap berlari terlalu cepat sebelum tongkat alumunium sempat menyentuh telapak tangannya.",
+            "Catatan waktu tim pun sempat tertinggal beberapa detik dari target yang diharapkan."
+          ],
+          [
+            "Pada babak final, perpindahan tongkat dari pelari pertama hingga terakhir berlangsung sangat mulus.",
+            "Seluruh anggota tim saling berpelukan merayakan kemenangan hasil kerja keras bersama."
+          ]
+        ]
+      },
+      {
+        cat: "Seni & Budaya",
+        scene: "music",
+        titleFmt: (n) => `Pentas Angklung Kelompok ${n}`,
+        asiFmt: (n, p) => `${n} memimpin latihan alat musik angklung bersama siswa ${p} untuk pentas seni daerah.`,
+        mFmt: () => "Irama lagu terdengar belum menyatu karena beberapa pemain masih ragu membaca kode tangan dirigen.",
+        baFmt: () => "Mereka membuat kartu nada warna-warni dan berlatih perlahan hingga penampilan pentas mendapat tepuk tangan meriah.",
+        paraExtras: [
+          [
+            "Bambu angklung yang sudah dipoles mengilap tersusun rapi di atas rak penyangga kayu.",
+            "Ruang aula dihiasi kain batik bermotif mega mendung yang terbentang indah di sisi panggung."
+          ],
+          [
+            "Ibu guru kesenian menyiapkan pengeras suara agar melodi bambu terdengar jelas sampai barisan belakang.",
+            "Para pemain mengenakan ikat kepala tradisional yang dijahit rapi oleh orang tua murid."
+          ],
+          [
+            "Pada beberapa bagian nada tinggi, getaran bambu terdengar saling mendahului dan kurang harmonis.",
+            "Sebagian pemain pemula masih sering menunduk melihat nomor nada di badan angklung masing-masing."
+          ],
+          [
+            "Alunan lagu daerah yang merdu akhirnya mengalun serempak memenuhi seluruh ruangan pentas.",
+            "Para penonton berdiri memberikan apresiasi hangat atas kekompakan kelompok musik bambu tersebut."
+          ]
+        ]
+      },
+      {
+        cat: "Kemandirian",
+        scene: "hydroponic",
+        titleFmt: (n) => `Kebun Hidroponik Botol ${n}`,
+        asiFmt: (n, p) => `${n} membuat instalasi tanam hidroponik dari botol air mineral di halaman ${p}.`,
+        mFmt: () => "Bibit selada sempat layu karena posisi rak botol terlalu gelap dan kurang terkena sinar matahari pagi.",
+        baFmt: () => "Rak botol dipindahkan ke sisi pagar yang cerah dan air nutrisinya dicek rutin hingga daun selada tumbuh rimbun.",
+        paraExtras: [
+          [
+            "Sumbu kain flanel berwarna putih dipotong memanjang untuk menyerap air menuju akar tanaman.",
+            "Catatan pertumbuhan tinggi batang ditulis setiap tiga hari sekali di buku kotak-kotak."
+          ],
+          [
+            "Di sebelah rak botol terdapat pot bunga kertas merah muda yang sedang mekar indah.",
+            "Kupu-kupu kecil bersayap kuning sesekali hinggap di tepi botol plastik bening."
+          ],
+          [
+            "Selama lima hari pertama, batang bibit tampak pucat memanjang dan daunnya tidak kunjung melebar.",
+            "Atap koridor di atas rak ternyata menghalangi cahaya matahari hampir sepanjang hari."
+          ],
+          [
+            "Sebulan berselang, deretan selada hijau renyah menghiasi pagar halaman dengan pemandangan menyegarkan.",
+            "Banyak teman sekolah yang tertarik meniru cara menanam hemat lahan menggunakan botol bekas tersebut."
+          ]
+        ]
+      },
+      {
+        cat: "Sosial & Empati",
+        scene: "books",
+        titleFmt: (n, p) => `Celengan Bantuan Buku ${p}`,
+        asiFmt: (n, p) => `${n} mengajak teman-teman di ${p} menyisihkan uang jajan untuk menyumbang buku cerita ke desa terpencil.`,
+        mFmt: () => "Jumlah buku terkumpul masih sedikit karena banyak siswa belum tahu jenis bacaan yang dibutuhkan.",
+        baFmt: () => "Mereka membuat daftar buku rekomendasi dan poster ajakan di mading sehingga dua kardus besar buku berhasil dikirim.",
+        paraExtras: [
+          [
+            "Kotak sumbangan dihias kertas kado bergambar bintang serta pita merah di bagian tutupnya.",
+            "Setiap buku yang masuk diperiksa halamannya satu per satu agar tidak ada kertas yang sobek."
+          ],
+          [
+            "Surat persahabatan tulisan tangan diselipkan dengan rapi di halaman pertama setiap buku cerita.",
+            "Wali kelas turut mendukung kegiatan mulia tersebut dengan menyediakan ruang penyimpanan sementara."
+          ],
+          [
+            "Hingga akhir pekan kedua, baru terkumpul belasan buku pelajaran lama yang kurang sesuai untuk taman bacaan.",
+            "Sebagian siswa ragu menyumbang karena mengira buku harus selalu dalam keadaan baru dari toko."
+          ],
+          [
+            "Mobil pengantar paket datang pada hari Sabtu pagi untuk membawa kiriman buku penuh harapan tersebut.",
+            "Senyum bahagia terpancar di wajah para panitia cilik saat melambaikan tangan melepas keberangkatan paket."
+          ]
+        ]
+      },
+      {
+        cat: "Sains Sehari-hari",
+        scene: "compost",
+        titleFmt: (n) => `Kompos Daun Kering ${n}`,
+        asiFmt: (n, p) => `${n} mengelola tumpukan daun gugur di halaman ${p} menjadi pupuk kompos alami.`,
+        mFmt: () => "Proses pembusukan daun berjalan lambat karena tumpukan terlalu kering dan jarang diaduk.",
+        baFmt: () => "Ia mencampurkan sedikit air cucian beras serta mengaduk kompos tiap pekan hingga menjadi tanah subur berwarna hitam.",
+        paraExtras: [
+          [
+            "Pohon ketapang besar di tengah halaman menggugurkan banyak daun kecokelatan saat musim berangin.",
+            "Ember komposter dilubangi kecil-kecil di bagian samping supaya sirkulasi udara tetap terjaga."
+          ],
+          [
+            "Sebuah sekop tangan berpegangan kayu selalu digantung di samping ember pengolahan kompos.",
+            "Penjaga kebun ikut membantu mengumpulkan daun-daun kering dari halaman depan setiap pagi."
+          ],
+          [
+            "Setelah tiga minggu berlalu, bentuk helai daun di dalam ember masih tampak utuh seperti semula.",
+            "Suhu di dalam wadah kompos pun terasa dingin karena mikroba pengurai kurang mendapatkan kelembapan."
+          ],
+          [
+            "Aroma tanah basah yang segar mulai tercium saat kompos akhirnya matang sempurna di minggu keenam.",
+            "Pupuk organik tersebut dikemas ke dalam kantong kertas untuk menyuburkan tanaman pot di sekitar halaman."
+          ]
+        ]
+      },
+      {
+        cat: "Petualangan",
+        scene: "butterfly",
+        titleFmt: (n) => `Jejak Kupu-Kupu Taman ${n}`,
+        asiFmt: (n, p) => `${n} mengamati metamorfosis kupu-kupu di taman bunga dekat ${p} untuk tugas laporan IPA.`,
+        mFmt: () => "Kupu-kupu jarang mendekat ke area pengamatan karena tanaman bunga penghasil nektar belum banyak tumbuh.",
+        baFmt: () => "Bersama penjaga taman, ia menanam bunga asoka dan lantana hingga berbagai jenis kupu-kupu datang bertelur dan dapat diamati.",
+        paraExtras: [
+          [
+            "Kaca pembesar kecil dan buku sketsa selalu tersimpan rapi di dalam tas selempang kain.",
+            "Embun pagi masih menempel berkilauan di ujung daun melati yang harum semerbak."
+          ],
+          [
+            "Seekor capung biru sempat melintas cepat di atas kolam teratai di bagian tengah taman.",
+            "Bangku kayu di dekat jalan setapak menjadi tempat duduk nyaman untuk mencatat hasil pengamatan."
+          ],
+          [
+            "Selama tiga hari berturut-turut, petak taman yang diamati hanya berisi rumput hias dan semak hijau.",
+            "Halaman buku laporannya masih kosong karena belum ada satu pun ulat atau kepompong yang terlihat."
+          ],
+          [
+            "Beberapa minggu kemudian, sketsa kepompong berwarna hijau zamrud berhasil digambar dengan sangat teliti.",
+            "Laporan IPA miliknya mendapat nilai tertinggi berkat pengamatan langsung yang sabar dan lengkap."
+          ]
+        ]
+      },
+      {
+        cat: "Kuliner Sehat",
+        scene: "juice",
+        titleFmt: (n, p) => `Bazar Jus Buah ${p}`,
+        asiFmt: (n, p) => `${n} membuka stan jus buah segar tanpa pemanis buatan dalam bazar kewirausahaan ${p}.`,
+        mFmt: () => "Antrean pembeli sempat tersendat panjang karena buah belum dipotong sebelumnya sehingga proses blender lama.",
+        baFmt: () => "Timnya membagi tugas memotong buah dan mencatat pesanan secara terpisah sehingga pelayanan cepat dan semua jus habis terjual.",
+        paraExtras: [
+          [
+            "Gelas kertas ramah lingkungan ditata berjejer bersama sedotan kertas bergaris hijau.",
+            "Buah mangga harum manis, jambu merah, dan jeruk tersusun rapi di dalam keranjang rotan."
+          ],
+          [
+            "Spanduk bertuliskan minuman sehat digantung menggunakan tali rami di bagian depan meja stan.",
+            "Musik ceria dari pengeras suara membuat suasana bazar pagi itu terasa semakin meriah."
+          ],
+          [
+            "Beberapa pembeli mulai gelisah karena harus menunggu lebih dari sepuluh menit untuk satu gelas minuman.",
+            "Meja persiapan sempat berantakan oleh kulit buah yang belum sempat dibersihkan."
+          ],
+          [
+            "Dengan pembagian kerja yang rapi, satu gelas jus segar kini dapat disajikan dalam waktu dua menit saja.",
+            "Menjelang siang, seluruh stok buah habis terjual dan tim mencatat keuntungan pertama mereka dengan gembira."
+          ]
+        ]
+      },
+      {
+        cat: "Keselamatan",
+        scene: "parking",
+        titleFmt: (n) => `Rambu Sepeda Aman ${n}`,
+        asiFmt: (n, p) => `${n} merancang papan rambu parkir sepeda untuk halaman depan ${p}.`,
+        mFmt: () => "Sepeda siswa sering saling tersenggol saat jam pulang karena diparkir melintang di jalur pejalan kaki.",
+        baFmt: () => "Setelah garis parkir dicat rapi dan rambu dipasang bersama guru, halaman sekolah menjadi tertib dan aman dilalui.",
+        paraExtras: [
+          [
+            "Cat minyak berwarna kuning cerah dipilih agar garis pembatas mudah dilihat dari kejauhan.",
+            "Bel sepeda berdering saling bersahutan setiap pukul tujuh kurang sepuluh menit di gerbang depan."
+          ],
+          [
+            "Di samping area parkir terdapat bangku panjang kayu di bawah rindangnya pohon trembesi.",
+            "Papan petunjuk berbahan tripleks bekas dilapisi pernis bening supaya tahan terhadap air hujan."
+          ],
+          [
+            "Sebelumnya, beberapa siswa sempat terjatuh ringan karena stang sepeda saling tersangkut di dekat gerbang.",
+            "Pejalan kaki pun terpaksa berjalan memutar jauh melewati tepi lapangan rumput."
+          ],
+          [
+            "Pak Satpam kini lebih mudah mengarahkan para pesepeda cilik untuk menata roda sesuai garis kuning.",
+            "Suasana pulang sekolah terasa jauh lebih lega, rapi, dan nyaman bagi semua warga."
+          ]
+        ]
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Build a complete, coherent 4-paragraph story with ZERO repeated sentences
+    function buildStructuredStory(id, title, category, scene, asiText, mText, baText, paraExtras) {
+      const usedSentences = new Set();
+      const addUniqueSeg = (targetArr, segId, role, text) => {
+        const clean = (text || "").trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (usedSentences.has(key)) return;
+        usedSentences.add(key);
+        targetArr.push({ id: segId, role, text: clean });
+      };
+
+      let segCounter = 0;
+      const nextId = () => `s-${id}-${segCounter++}`;
+
+      const p1Extras = (paraExtras && paraExtras[0]) || [];
+      const p2Extras = (paraExtras && paraExtras[1]) || [];
+      const p3Extras = (paraExtras && paraExtras[2]) || [];
+      const p4Extras = (paraExtras && paraExtras[3]) || [];
+
+      // Paragraph 1: Pembukaan & pengenalan tokoh/topik (ASI)
+      const segsP1 = [];
+      addUniqueSeg(segsP1, nextId(), "extra", p1Extras[0]);
+      addUniqueSeg(segsP1, nextId(), "asi", asiText);
+      addUniqueSeg(segsP1, nextId(), "extra", p1Extras[1]);
+
+      // Paragraph 2: Latar suasana & perkembangan cerita
+      const segsP2 = [];
+      addUniqueSeg(segsP2, nextId(), "extra", p2Extras[0]);
+      addUniqueSeg(segsP2, nextId(), "extra", p2Extras[1]);
+
+      // Paragraph 3: Munculnya masalah / penyebab (M)
+      const segsP3 = [];
+      addUniqueSeg(segsP3, nextId(), "extra", p3Extras[0]);
+      addUniqueSeg(segsP3, nextId(), "m", mText);
+      addUniqueSeg(segsP3, nextId(), "extra", p3Extras[1]);
+
+      // Paragraph 4: Penyelesaian & hasil akhir (BA)
+      const segsP4 = [];
+      addUniqueSeg(segsP4, nextId(), "ba", baText);
+      addUniqueSeg(segsP4, nextId(), "extra", p4Extras[0]);
+      addUniqueSeg(segsP4, nextId(), "extra", p4Extras[1]);
+
+      return {
+        id,
+        title,
+        category,
+        scene: scene || "garden",
+        paraCount: 4,
+        asi: asiText,
+        m: mText,
+        ba: baText,
+        paragraphs: [
+          { segments: segsP1 },
+          { segments: segsP2 },
+          { segments: segsP3 },
+          { segments: segsP4 }
+        ]
+      };
+    }
+
+    function generate100Stories() {
+      const list = [];
+      // First 10 handcrafted seeds
+      STORY_SEEDS.forEach((seed, i) => {
+        list.push(
+          buildStructuredStory(
+            i + 1,
+            seed.title,
+            seed.category,
+            seed.scene,
+            seed.asi,
+            seed.m,
+            seed.ba,
+            seed.paraExtras
+          )
+        );
+      });
+      // Remaining 90 rich varied 4-paragraph stories
+      for (let i = 10; i < 100; i++) {
+        const theme = DYNAMIC_THEMES[i % DYNAMIC_THEMES.length];
+        const name = NAMES_POOL[(i * 3) % NAMES_POOL.length];
+        const place = PLACES_POOL[(i * 7) % PLACES_POOL.length];
+        const variantNum = Math.floor(i / DYNAMIC_THEMES.length);
+        const title = `${theme.titleFmt(name, place)}${variantNum > 1 ? ` #${variantNum}` : ""}`;
+        list.push(
+          buildStructuredStory(
+            i + 1,
+            title,
+            theme.cat,
+            theme.scene,
+            theme.asiFmt(name, place),
+            theme.mFmt(name, place),
+            theme.baFmt(name, place),
+            theme.paraExtras
+          )
+        );
+      }
+      return shuffleArray(list);
+    }
+
+    // =========================================================
+    // 2B. DYNAMIC STORYBOOK SVG ILLUSTRATION ENGINE
+    // =========================================================
+    function getSceneIllustrationSvg(story) {
+      const scene = story.scene || "garden";
+
+      const palettes = {
+        garden: { skyTop: "#bae6fd", skyBot: "#fef9c3", ground: "#86efac", groundDark: "#22c55e", badge: "Kebun Sayur" },
+        library: { skyTop: "#fef3c7", skyBot: "#ffedd5", ground: "#fdba74", groundDark: "#ea580c", badge: "Sudut Baca" },
+        bike: { skyTop: "#93c5fd", skyBot: "#fde68a", ground: "#86efac", groundDark: "#4ade80", badge: "Perjalanan Sepeda" },
+        kite: { skyTop: "#38bdf8", skyBot: "#e0f2fe", ground: "#4ade80", groundDark: "#16a34a", badge: "Lomba Layangan" },
+        cat: { skyTop: "#fed7aa", skyBot: "#fef3c7", ground: "#cbd5e1", groundDark: "#94a3b8", badge: "Penyelamatan Kucing" },
+        volcano: { skyTop: "#e0e7ff", skyBot: "#f8fafc", ground: "#d6d3d1", groundDark: "#a8a29e", badge: "Eksperimen Sains" },
+        recycle: { skyTop: "#bae6fd", skyBot: "#dcfce7", ground: "#86efac", groundDark: "#15803d", badge: "Bank Sampah" },
+        baking: { skyTop: "#ffe4e6", skyBot: "#fef3c7", ground: "#fbcfe8", groundDark: "#f472b6", badge: "Dapur Kejutan" },
+        scout: { skyTop: "#7dd3fc", skyBot: "#dcfce7", ground: "#4ade80", groundDark: "#15803d", badge: "Penjelajahan Alam" },
+        aquarium: { skyTop: "#cffafe", skyBot: "#e0f2fe", ground: "#7dd3fc", groundDark: "#0284c7", badge: "Akuarium Kelas" },
+        river: { skyTop: "#bae6fd", skyBot: "#ecfeff", ground: "#86efac", groundDark: "#22c55e", badge: "Sungai Bersih" },
+        robot: { skyTop: "#dbeafe", skyBot: "#f1f5f9", ground: "#cbd5e1", groundDark: "#64748b", badge: "Karya Robotik" },
+        sports: { skyTop: "#7dd3fc", skyBot: "#fef9c3", ground: "#4ade80", groundDark: "#16a34a", badge: "Lintasan Lari" },
+        music: { skyTop: "#fef3c7", skyBot: "#fde68a", ground: "#d97706", groundDark: "#92400e", badge: "Pentas Angklung" },
+        hydroponic: { skyTop: "#e0f2fe", skyBot: "#f0fdf4", ground: "#86efac", groundDark: "#16a34a", badge: "Kebun Hidroponik" },
+        books: { skyTop: "#ede9fe", skyBot: "#fef3c7", ground: "#c4b5fd", groundDark: "#7c3aed", badge: "Berbagi Buku" },
+        compost: { skyTop: "#dcfce7", skyBot: "#fef9c3", ground: "#a3e635", groundDark: "#4d7c0f", badge: "Kompos Alami" },
+        butterfly: { skyTop: "#bae6fd", skyBot: "#fce7f3", ground: "#86efac", groundDark: "#22c55e", badge: "Taman Kupu-Kupu" },
+        juice: { skyTop: "#fef08a", skyBot: "#ffedd5", ground: "#fdba74", groundDark: "#ea580c", badge: "Bazar Jus Segar" },
+        parking: { skyTop: "#bae6fd", skyBot: "#e0f2fe", ground: "#cbd5e1", groundDark: "#64748b", badge: "Parkir Sepeda Tertib" }
+      };
+
+      const p = palettes[scene] || palettes.garden;
+      const gradId = `skyGrad-${story.id}`;
+
+      let foreground = "";
+      if (scene === "garden" || scene === "hydroponic" || scene === "compost") {
+        foreground = `
+          <rect x="65" y="128" width="210" height="28" rx="8" fill="#92400e"/>
+          <path d="M90 128 Q95 102 108 112 Q115 95 122 128 Z" fill="#16a34a"/>
+          <path d="M140 128 Q148 96 160 110 Q168 92 176 128 Z" fill="#22c55e"/>
+          <path d="M195 128 Q202 100 215 112 Q222 96 232 128 Z" fill="#15803d"/>
+          <rect x="315" y="106" width="42" height="34" rx="8" fill="#38bdf8"/>
+          <path d="M357 116 L382 104 L386 112 L357 126 Z" fill="#0284c7"/>
+          <path d="M315 114 Q298 114 300 126 Q302 134 315 132" fill="none" stroke="#0284c7" stroke-width="4"/>
+          <circle cx="392" cy="112" r="2.5" fill="#0ea5e9"/>
+          <circle cx="400" cy="122" r="2.5" fill="#0ea5e9"/>
+          <circle cx="394" cy="132" r="2.5" fill="#0ea5e9"/>
+          <circle cx="485" cy="96" r="28" fill="#15803d"/>
+          <circle cx="510" cy="92" r="24" fill="#16a34a"/>
+          <rect x="492" y="114" width="12" height="40" rx="4" fill="#78350f"/>
+        `;
+      } else if (scene === "library" || scene === "books") {
+        foreground = `
+          <rect x="70" y="54" width="170" height="104" rx="10" fill="#b45309"/>
+          <rect x="82" y="66" width="146" height="36" rx="4" fill="#fef3c7"/>
+          <rect x="82" y="110" width="146" height="36" rx="4" fill="#fef3c7"/>
+          <rect x="90" y="72" width="16" height="30" rx="2" fill="#ef4444"/>
+          <rect x="110" y="76" width="14" height="26" rx="2" fill="#3b82f6"/>
+          <rect x="128" y="70" width="18" height="32" rx="2" fill="#10b981"/>
+          <rect x="150" y="74" width="15" height="28" rx="2" fill="#f59e0b"/>
+          <rect x="170" y="72" width="18" height="30" rx="2" fill="#8b5cf6"/>
+          <rect x="92" y="116" width="18" height="30" rx="2" fill="#0ea5e9"/>
+          <rect x="114" y="120" width="16" height="26" rx="2" fill="#ec4899"/>
+          <rect x="134" y="114" width="20" height="32" rx="2" fill="#22c55e"/>
+          <rect x="290" y="118" width="170" height="36" rx="12" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+          <path d="M345 120 L375 112 L375 142 L345 146 Z" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5"/>
+          <path d="M405 120 L375 112 L375 142 L405 146 Z" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5"/>
+          <circle cx="515" cy="96" r="18" fill="#fbbf24"/>
+          <path d="M495 148 Q515 118 535 148 Z" fill="#3b82f6"/>
+        `;
+      } else if (scene === "bike" || scene === "parking") {
+        foreground = `
+          <rect x="0" y="132" width="600" height="34" fill="#64748b"/>
+          <line x1="20" y1="149" x2="580" y2="149" stroke="#fde047" stroke-width="4" stroke-dasharray="22 16"/>
+          <circle cx="220" cy="134" r="24" fill="none" stroke="#1e293b" stroke-width="6"/>
+          <circle cx="318" cy="134" r="24" fill="none" stroke="#1e293b" stroke-width="6"/>
+          <path d="M220 134 L262 102 L300 102 L318 134 M262 102 L268 134 L220 134" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="252" y1="98" x2="274" y2="98" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M298 102 L294 88 L310 86" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+          <rect x="455" y="76" width="8" height="60" fill="#475569"/>
+          <circle cx="459" cy="70" r="20" fill="#2563eb" stroke="#ffffff" stroke-width="3"/>
+          <text x="459" y="77" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="bold">P</text>
+        `;
+      } else if (scene === "kite") {
+        foreground = `
+          <path d="M300 32 L345 64 L300 102 L255 64 Z" fill="#ef4444" stroke="#facc15" stroke-width="4"/>
+          <path d="M300 32 L345 64 L300 64 Z" fill="#f59e0b"/>
+          <path d="M300 102 Q285 122 308 136 Q290 150 302 162" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 6"/>
+          <line x1="300" y1="102" x2="170" y2="148" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="155" cy="116" r="14" fill="#fed7aa"/>
+          <path d="M138 156 Q155 128 172 156 Z" fill="#2563eb"/>
+          <circle cx="485" cy="52" r="22" fill="#fde047"/>
+        `;
+      } else if (scene === "cat") {
+        foreground = `
+          <rect x="90" y="106" width="130" height="48" rx="8" fill="#d97706"/>
+          <rect x="102" y="114" width="106" height="32" rx="4" fill="#f59e0b"/>
+          <circle cx="300" cy="118" r="22" fill="#fb923c"/>
+          <polygon points="282,106 286,86 298,100" fill="#fb923c"/>
+          <polygon points="318,106 314,86 302,100" fill="#fb923c"/>
+          <circle cx="292" cy="116" r="3" fill="#1e293b"/>
+          <circle cx="308" cy="116" r="3" fill="#1e293b"/>
+          <polygon points="297,122 303,122 300,126" fill="#f43f5e"/>
+          <ellipse cx="300" cy="144" rx="20" ry="14" fill="#fdba74"/>
+          <circle cx="430" cy="108" r="16" fill="#fed7aa"/>
+          <path d="M412 154 Q430 124 448 154 Z" fill="#ec4899"/>
+        `;
+      } else if (scene === "volcano" || scene === "robot") {
+        foreground = scene === "volcano" ? `
+          <rect x="80" y="142" width="440" height="18" rx="6" fill="#92400e"/>
+          <polygon points="210,142 280,62 320,62 390,142" fill="#78716c"/>
+          <path d="M276 64 Q300 22 324 64 Q342 78 320 92 Q300 72 280 92 Q258 78 276 64 Z" fill="#ef4444"/>
+          <circle cx="292" cy="40" r="8" fill="#fb923c"/>
+          <circle cx="312" cy="34" r="6" fill="#facc15"/>
+          <rect x="430" y="102" width="32" height="40" rx="6" fill="#38bdf8" opacity="0.8"/>
+          <rect x="135" y="108" width="26" height="34" rx="6" fill="#f43f5e" opacity="0.8"/>
+        ` : `
+          <rect x="100" y="140" width="400" height="18" rx="6" fill="#94a3b8"/>
+          <rect x="240" y="78" width="110" height="62" rx="12" fill="#d97706" stroke="#92400e" stroke-width="3"/>
+          <rect x="256" y="42" width="78" height="38" rx="10" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+          <circle cx="280" cy="60" r="7" fill="#38bdf8"/>
+          <circle cx="310" cy="60" r="7" fill="#38bdf8"/>
+          <path d="M350 98 L406 80 L424 96" fill="none" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+          <rect x="418" y="96" width="28" height="32" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+        `;
+      } else if (scene === "recycle" || scene === "river") {
+        foreground = `
+          <path d="M0 124 Q150 106 300 126 T600 120 L600 168 L0 168 Z" fill="#38bdf8"/>
+          <path d="M40 142 Q90 136 140 142" stroke="#e0f2fe" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M360 146 Q410 140 460 146" stroke="#e0f2fe" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="150" y="84" width="48" height="58" rx="8" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+          <rect x="212" y="84" width="48" height="58" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+          <rect x="274" y="84" width="48" height="58" rx="8" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+          <text x="174" y="118" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">♻</text>
+          <text x="236" y="118" text-anchor="middle" fill="#713f12" font-size="18" font-weight="bold">♻</text>
+          <text x="298" y="118" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">♻</text>
+          <circle cx="475" cy="84" r="24" fill="#16a34a"/>
+          <rect x="469" y="102" width="12" height="32" fill="#78350f"/>
+        `;
+      } else if (scene === "baking" || scene === "juice") {
+        foreground = scene === "baking" ? `
+          <rect x="120" y="138" width="360" height="20" rx="6" fill="#f472b6"/>
+          <rect x="230" y="92" width="140" height="46" rx="12" fill="#78350f"/>
+          <path d="M230 102 Q250 116 270 102 T310 102 T350 102 L370 102 L370 92 L230 92 Z" fill="#fef3c7"/>
+          <rect x="274" y="64" width="8" height="28" rx="3" fill="#38bdf8"/>
+          <rect x="296" y="58" width="8" height="34" rx="3" fill="#f43f5e"/>
+          <rect x="318" y="64" width="8" height="28" rx="3" fill="#22c55e"/>
+          <circle cx="278" cy="58" r="5" fill="#facc15"/>
+          <circle cx="300" cy="52" r="6" fill="#facc15"/>
+          <circle cx="322" cy="58" r="5" fill="#facc15"/>
+        ` : `
+          <rect x="100" y="128" width="400" height="32" rx="8" fill="#ea580c"/>
+          <rect x="190" y="76" width="44" height="52" rx="8" fill="#facc15" stroke="#ffffff" stroke-width="3"/>
+          <line x1="218" y1="54" x2="210" y2="76" stroke="#22c55e" stroke-width="4"/>
+          <rect x="275" y="76" width="44" height="52" rx="8" fill="#fb7185" stroke="#ffffff" stroke-width="3"/>
+          <line x1="303" y1="54" x2="295" y2="76" stroke="#16a34a" stroke-width="4"/>
+          <rect x="360" y="76" width="44" height="52" rx="8" fill="#fb923c" stroke="#ffffff" stroke-width="3"/>
+          <line x1="388" y1="54" x2="380" y2="76" stroke="#0ea5e9" stroke-width="4"/>
+        `;
+      } else if (scene === "aquarium") {
+        foreground = `
+          <rect x="130" y="42" width="340" height="114" rx="14" fill="#38bdf8" stroke="#0284c7" stroke-width="6"/>
+          <rect x="136" y="132" width="328" height="20" rx="6" fill="#fde68a"/>
+          <path d="M180 132 Q170 100 185 80 Q196 104 190 132 Z" fill="#16a34a"/>
+          <path d="M415 132 Q405 94 422 74 Q432 100 426 132 Z" fill="#22c55e"/>
+          <ellipse cx="250" cy="88" rx="22" ry="12" fill="#f97316"/>
+          <polygon points="228,88 210,76 210,100" fill="#fb923c"/>
+          <circle cx="262" cy="85" r="3" fill="#1e293b"/>
+          <ellipse cx="348" cy="108" rx="18" ry="10" fill="#facc15"/>
+          <polygon points="366,108 382,98 382,118" fill="#fde047"/>
+          <circle cx="338" cy="106" r="2.5" fill="#1e293b"/>
+          <circle cx="290" cy="64" r="4" fill="#e0f2fe"/>
+          <circle cx="304" cy="54" r="3" fill="#e0f2fe"/>
+        `;
+      } else if (scene === "music") {
+        foreground = `
+          <rect x="170" y="64" width="260" height="10" rx="4" fill="#92400e"/>
+          <rect x="184" y="64" width="12" height="86" fill="#78350f"/>
+          <rect x="404" y="64" width="12" height="86" fill="#78350f"/>
+          <rect x="220" y="74" width="16" height="58" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <rect x="242" y="84" width="14" height="48" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <rect x="285" y="78" width="16" height="54" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <rect x="307" y="88" width="14" height="44" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <rect x="350" y="82" width="16" height="50" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <text x="122" y="82" font-size="28" fill="#d97706">🎵</text>
+          <text x="454" y="76" font-size="28" fill="#d97706">🎶</text>
+        `;
+      } else if (scene === "butterfly") {
+        foreground = `
+          <circle cx="160" cy="126" r="14" fill="#f43f5e"/>
+          <circle cx="160" cy="126" r="5" fill="#facc15"/>
+          <line x1="160" y1="140" x2="160" y2="162" stroke="#16a34a" stroke-width="4"/>
+          <circle cx="440" cy="124" r="14" fill="#ec4899"/>
+          <circle cx="440" cy="124" r="5" fill="#fde047"/>
+          <line x1="440" y1="138" x2="440" y2="162" stroke="#16a34a" stroke-width="4"/>
+          <ellipse cx="276" cy="82" rx="22" ry="16" fill="#f59e0b"/>
+          <ellipse cx="324" cy="82" rx="22" ry="16" fill="#f59e0b"/>
+          <ellipse cx="282" cy="102" rx="14" ry="12" fill="#facc15"/>
+          <ellipse cx="318" cy="102" rx="14" ry="12" fill="#facc15"/>
+          <rect x="296" y="72" width="8" height="38" rx="4" fill="#1e293b"/>
+        `;
+      } else if (scene === "sports") {
+        foreground = `
+          <rect x="0" y="122" width="600" height="46" fill="#ea580c"/>
+          <line x1="0" y1="138" x2="600" y2="138" stroke="#ffffff" stroke-width="3"/>
+          <line x1="0" y1="154" x2="600" y2="154" stroke="#ffffff" stroke-width="3"/>
+          <circle cx="240" cy="86" r="14" fill="#fed7aa"/>
+          <path d="M228 128 L240 100 L256 128 Z" fill="#2563eb"/>
+          <line x1="252" y1="104" x2="296" y2="98" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="330" cy="86" r="14" fill="#fed7aa"/>
+          <path d="M318 128 L330 100 L346 128 Z" fill="#16a34a"/>
+          <polygon points="480,68 480,122 486,122 486,68" fill="#ffffff"/>
+          <polygon points="486,68 530,80 486,92" fill="#ef4444"/>
+        `;
+      } else {
+        // scout / adventure default
+        foreground = `
+          <polygon points="80,136 140,68 200,136" fill="#15803d"/>
+          <polygon points="150,136 215,58 280,136" fill="#16a34a"/>
+          <polygon points="320,142 385,78 450,142" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+          <polygon points="368,142 385,108 402,142" fill="#78350f"/>
+          <circle cx="505" cy="78" r="22" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+          <polygon points="505,62 511,78 505,94 499,78" fill="#ef4444"/>
+        `;
+      }
+
+      return `
+        <div class="relative w-full">
+          <svg viewBox="0 0 600 175" class="w-full h-36 sm:h-44 block" role="img" aria-label="Ilustrasi cerita ${story.title}">
+            <defs>
+              <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.skyTop}" />
+                <stop offset="100%" stop-color="${p.skyBot}" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="175" fill="url(#${gradId})" />
+            <!-- Soft clouds & sun -->
+            <circle cx="530" cy="36" r="20" fill="#fde047" opacity="0.85"/>
+            <g fill="#ffffff" opacity="0.8">
+              <circle cx="90" cy="38" r="14"/><circle cx="108" cy="34" r="18"/><circle cx="126" cy="38" r="13"/>
+              <circle cx="380" cy="32" r="12"/><circle cx="396" cy="28" r="15"/><circle cx="412" cy="32" r="11"/>
+            </g>
+            <!-- Ground hill -->
+            <path d="M0 132 Q160 118 320 132 T600 128 L600 175 L0 175 Z" fill="${p.ground}"/>
+            <rect x="0" y="156" width="600" height="19" fill="${p.groundDark}" opacity="0.45"/>
+            ${foreground}
+          </svg>
+          <div class="bg-white/95 backdrop-blur px-3.5 py-2 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+              <span>🎨</span> Visualisasi Cerita: <span class="text-slate-700">${story.title}</span>
+            </span>
+            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+              ${p.badge} • ${story.category}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStoryIllustration(story) {
+      const container = document.getElementById("storyIllustrationContainer");
+      if (!container || !story) return;
+      container.innerHTML = getSceneIllustrationSvg(story);
+    }
+
+    // =========================================================
+    // 1. AUDIO, SFX & TTS ENGINE (MOBILE & DESKTOP COMPATIBLE)
+    // =========================================================
+    const MISSION_DURATION_SECONDS = 120;
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let ttsEnabled = true;
+    let indonesianVoice = null;
+    let isReadingStory = false;
+    let readSessionId = 0;
+    let sharedStoryAudio = null;
+    let fallbackTtsAudio = null;
+    let notifAudio = null;
+    let preloadAudioPool = [];
+    let utterancePool = [];
+    let toastTimeout = null;
+    let highlightFeedbackTimer = null;
+    let hasAnnouncedStart = false;
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function loadIndonesianVoice() {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          indonesianVoice =
+            voices.find(v => v.lang && v.lang.toLowerCase().includes("id-id")) ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith("id")) ||
+            voices.find(v => v.name && v.name.toLowerCase().includes("indonesia")) ||
+            null;
+        }
+      } catch (e) {}
+    }
+
+    if ("speechSynthesis" in window) {
+      loadIndonesianVoice();
+      window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
+    }
+
+    function playSound(type) {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "select") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === "fanfare" || type === "start") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          osc.frequency.setValueAtTime(1046.5, now + 0.3);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.55);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const icon = document.getElementById("sfxIcon");
+      if (icon) icon.textContent = sfxEnabled ? "🔊" : "🔇";
+      if (sfxEnabled) playSound("select");
+    }
+
+    function toggleTts() {
+      ttsEnabled = !ttsEnabled;
+      const icon = document.getElementById("ttsIcon");
+      if (icon) icon.textContent = ttsEnabled ? "🗣️" : "🤐";
+      if (!ttsEnabled) {
+        stopStoryReading();
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          if (notifAudio) notifAudio.pause();
+        } catch (e) {}
+      }
+    }
+
+    function showNotification(title, msg, variant = "info", customIcon = "🔔") {
+      const toast = document.getElementById("floatingToast");
+      const titleEl = document.getElementById("toastTitle");
+      const msgEl = document.getElementById("toastMsg");
+      const iconEl = document.getElementById("toastIcon");
+      const barEl = document.getElementById("toastBar");
+      if (!toast || !titleEl || !msgEl) return;
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+
+      titleEl.textContent = title;
+      msgEl.textContent = msg;
+      if (iconEl) iconEl.textContent = customIcon;
+
+      toast.classList.remove("border-sky-200", "border-emerald-300", "border-rose-300", "border-amber-300", "hidden", "toast-enter");
+      if (barEl) {
+        barEl.className = "h-full toast-timer-bar";
+      }
+
+      if (variant === "success") {
+        toast.classList.add("border-emerald-300");
+        if (barEl) barEl.classList.add("bg-emerald-500");
+      } else if (variant === "error") {
+        toast.classList.add("border-rose-300");
+        if (barEl) barEl.classList.add("bg-rose-500");
+      } else if (variant === "warning") {
+        toast.classList.add("border-amber-300");
+        if (barEl) barEl.classList.add("bg-amber-500");
+      } else {
+        toast.classList.add("border-sky-200");
+        if (barEl) barEl.classList.add("bg-sky-500");
+      }
+
+      void toast.offsetWidth;
+      toast.classList.add("toast-enter");
+
+      toastTimeout = setTimeout(() => {
+        hideNotification();
+      }, 1800);
+    }
+
+    function hideNotification() {
+      const toast = document.getElementById("floatingToast");
+      if (toast) toast.classList.add("hidden");
+    }
+
+    function buildTtsUrl(text) {
+      const encoded = encodeURIComponent((text || "").slice(0, 200));
+      return `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${encoded}`;
+    }
+
+    function preloadTtsAudio(text) {
+      try {
+        if (!text) return;
+        const pre = new Audio();
+        pre.preload = "auto";
+        pre.src = buildTtsUrl(text);
+        pre.load();
+        preloadAudioPool.push(pre);
+        if (preloadAudioPool.length > 8) preloadAudioPool.shift();
+      } catch (e) {}
+    }
+
+    // Short TTS announcer for Quiz Start, Correct, Wrong, and Game Over
+    function speakNotificationTts(text) {
+      if (!ttsEnabled || !text) return;
+      if (isReadingStory) stopStoryReading();
+
+      let usedSpeech = false;
+      try {
+        if ("speechSynthesis" in window) {
+          loadIndonesianVoice();
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "id-ID";
+          if (indonesianVoice) utter.voice = indonesianVoice;
+          utter.volume = 1.0;
+          utter.rate = 1.02;
+          utter.pitch = 1.05;
+
+          let started = false;
+          utter.onstart = () => { started = true; };
+          utter.onerror = () => {
+            if (!started) playShortNotifAudio(text);
+          };
+
+          utterancePool = [utter];
+          window.speechSynthesis.speak(utter);
+          usedSpeech = true;
+
+          // Fallback to audio TTS if speechSynthesis does not start on mobile/WebView
+          setTimeout(() => {
+            if (!started && ttsEnabled && !window.speechSynthesis.speaking) {
+              playShortNotifAudio(text);
+            }
+          }, 550);
+        }
+      } catch (e) {}
+
+      if (!usedSpeech) {
+        playShortNotifAudio(text);
+      }
+    }
+
+    function playShortNotifAudio(text) {
+      if (!ttsEnabled || !text) return;
+      try {
+        if (!notifAudio) {
+          notifAudio = new Audio();
+          notifAudio.preload = "auto";
+        }
+        notifAudio.pause();
+        notifAudio.src = buildTtsUrl(text);
+        notifAudio.playbackRate = 1.04;
+        const p = notifAudio.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch (e) {}
+    }
+
+    function splitParagraphToTtsChunks(text, maxLen = 185) {
+      const clean = (text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return [];
+      if (clean.length <= maxLen) return [clean];
+
+      const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      const chunks = [];
+      let current = "";
+
+      sentences.forEach(rawSentence => {
+        const sentence = rawSentence.trim();
+        if (!sentence) return;
+
+        if ((current + " " + sentence).trim().length <= maxLen) {
+          current = (current + " " + sentence).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (sentence.length <= maxLen) {
+            current = sentence;
+          } else {
+            const words = sentence.split(" ");
+            let part = "";
+            words.forEach(w => {
+              if ((part + " " + w).trim().length <= maxLen) {
+                part = (part + " " + w).trim();
+              } else {
+                if (part) chunks.push(part);
+                part = w;
+              }
+            });
+            current = part;
+          }
+        }
+      });
+
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function highlightReadingTarget(paraId, segId) {
+      document.querySelectorAll(".para-reading").forEach(el => el.classList.remove("para-reading"));
+      document.querySelectorAll(".seg-reading").forEach(el => el.classList.remove("seg-reading"));
+
+      if (paraId) {
+        const pEl = document.getElementById(paraId);
+        if (pEl) pEl.classList.add("para-reading");
+      }
+      if (segId) {
+        const sEl = document.getElementById(segId);
+        if (sEl) sEl.classList.add("seg-reading");
+      }
+    }
+
+    function stopStoryReading() {
+      readSessionId++;
+      isReadingStory = false;
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      try {
+        if (sharedStoryAudio) {
+          sharedStoryAudio.onended = null;
+          sharedStoryAudio.onerror = null;
+          sharedStoryAudio.ontimeupdate = null;
+          sharedStoryAudio.pause();
+        }
+        if (fallbackTtsAudio && fallbackTtsAudio !== sharedStoryAudio) {
+          fallbackTtsAudio.pause();
+        }
+      } catch (e) {}
+
+      utterancePool = [];
+      highlightReadingTarget(null, null);
+
+      const iconEl = document.getElementById("readStoryIcon");
+      const labelEl = document.getElementById("readStoryLabel");
+      if (iconEl) iconEl.textContent = "🔊";
+      if (labelEl) labelEl.textContent = "Bacakan Cerita";
+    }
+
+    function playFallbackAudioTts(text, onEndCallback, onErrorFallback = null) {
+      try {
+        if (!sharedStoryAudio) {
+          sharedStoryAudio = new Audio();
+          sharedStoryAudio.preload = "auto";
+        }
+        if (fallbackTtsAudio && fallbackTtsAudio !== sharedStoryAudio) {
+          fallbackTtsAudio.onended = null;
+          fallbackTtsAudio.onerror = null;
+          fallbackTtsAudio.ontimeupdate = null;
+          fallbackTtsAudio.pause();
+        }
+
+        const audio = sharedStoryAudio;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.ontimeupdate = null;
+        audio.pause();
+        audio.src = buildTtsUrl(text);
+        audio.playbackRate = 1.04;
+        fallbackTtsAudio = audio;
+
+        let done = false;
+        let safetyTimer = null;
+        let stallWatchdog = null;
+        let startedPlaying = false;
+
+        const finish = (useErrorFallback = false) => {
+          if (done) return;
+          done = true;
+          if (safetyTimer) clearTimeout(safetyTimer);
+          if (stallWatchdog) clearInterval(stallWatchdog);
+          audio.onended = null;
+          audio.onerror = null;
+          audio.ontimeupdate = null;
+          if (useErrorFallback && onErrorFallback) {
+            onErrorFallback();
+          } else if (onEndCallback) {
+            onEndCallback();
+          }
+        };
+
+        const words = text.trim().split(/\s+/).length;
+        safetyTimer = setTimeout(() => finish(false), Math.max(4500, words * 650 + 2000));
+
+        audio.ontimeupdate = () => {
+          if (audio.currentTime > 0.04) startedPlaying = true;
+          if (
+            startedPlaying &&
+            !audio.paused &&
+            audio.duration &&
+            isFinite(audio.duration) &&
+            audio.duration > 0.6 &&
+            audio.currentTime >= audio.duration - 0.14
+          ) {
+            finish(false);
+          }
+        };
+
+        stallWatchdog = setInterval(() => {
+          if (done) {
+            clearInterval(stallWatchdog);
+            return;
+          }
+          if (audio.ended) {
+            finish(false);
+          } else if (
+            startedPlaying &&
+            !audio.paused &&
+            audio.duration &&
+            isFinite(audio.duration) &&
+            audio.duration > 0.6 &&
+            audio.currentTime >= audio.duration - 0.14
+          ) {
+            finish(false);
+          }
+        }, 70);
+
+        audio.onended = () => finish(false);
+        audio.onerror = () => finish(true);
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => finish(true));
+        }
+      } catch (e) {
+        if (onErrorFallback) onErrorFallback();
+        else if (onEndCallback) onEndCallback();
+      }
+    }
+
+    function readStoryWithSpeechFallback(queue, startIndex, currentSession) {
+      if (!("speechSynthesis" in window)) {
+        stopStoryReading();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        loadIndonesianVoice();
+        utterancePool = [];
+        const remaining = queue.slice(startIndex);
+        if (remaining.length === 0) {
+          stopStoryReading();
+          return;
+        }
+
+        remaining.forEach((item, idx) => {
+          const utter = new SpeechSynthesisUtterance(item.text);
+          utter.lang = "id-ID";
+          if (indonesianVoice) utter.voice = indonesianVoice;
+          utter.volume = 1.0;
+          utter.rate = 1.02;
+          utter.pitch = 1.0;
+
+          utter.onstart = () => {
+            if (!isReadingStory || currentSession !== readSessionId) return;
+            highlightReadingTarget(item.paraId, null);
+          };
+
+          utter.onend = () => {
+            if (!isReadingStory || currentSession !== readSessionId) return;
+            if (idx === remaining.length - 1) {
+              stopStoryReading();
+            }
+          };
+
+          utterancePool.push(utter);
+          window.speechSynthesis.speak(utter);
+        });
+      } catch (e) {
+        stopStoryReading();
+      }
+    }
+
+    function readStoryWithFastAudioFallback(queue, currentSession) {
+      let step = 0;
+
+      function readNext() {
+        if (!isReadingStory || currentSession !== readSessionId) return;
+        if (step >= queue.length) {
+          stopStoryReading();
+          return;
+        }
+
+        const currentIndex = step;
+        const item = queue[currentIndex];
+        const nextItem = queue[currentIndex + 1] || null;
+        highlightReadingTarget(item.paraId, item.segId || null);
+
+        if (queue[currentIndex + 1]) preloadTtsAudio(queue[currentIndex + 1].text);
+        if (queue[currentIndex + 2]) preloadTtsAudio(queue[currentIndex + 2].text);
+        if (queue[currentIndex + 3]) preloadTtsAudio(queue[currentIndex + 3].text);
+
+        step++;
+        playFallbackAudioTts(
+          item.text,
+          () => {
+            if (!isReadingStory || currentSession !== readSessionId) return;
+            const isSameParagraph = nextItem && nextItem.paraIdx === item.paraIdx;
+            if (isSameParagraph) {
+              readNext();
+            } else {
+              setTimeout(readNext, 120);
+            }
+          },
+          () => {
+            if (!isReadingStory || currentSession !== readSessionId) return;
+            readStoryWithSpeechFallback(queue, currentIndex, currentSession);
+          }
+        );
+      }
+
+      readNext();
+    }
+
+    function toggleReadStory() {
+      initAudio();
+      if (isReadingStory) {
+        stopStoryReading();
+        return;
+      }
+      if (!ttsEnabled) {
+        ttsEnabled = true;
+        const ttsIcon = document.getElementById("ttsIcon");
+        if (ttsIcon) ttsIcon.textContent = "🗣️";
+      }
+
+      const story = STORIES[currentStoryIdx];
+      if (!story) return;
+
+      const chunkQueue = [];
+      story.paragraphs.forEach((p, pIdx) => {
+        const fullParaText = p.segments.map(s => (s.text || "").trim()).join(" ").trim();
+        const chunks = splitParagraphToTtsChunks(fullParaText, 185);
+        chunks.forEach(chunkText => {
+          chunkQueue.push({
+            paraIdx: pIdx,
+            paraId: `para-${pIdx}`,
+            segId: null,
+            text: chunkText
+          });
+        });
+      });
+
+      if (chunkQueue.length === 0) return;
+
+      const currentSession = ++readSessionId;
+      isReadingStory = true;
+      const iconEl = document.getElementById("readStoryIcon");
+      const labelEl = document.getElementById("readStoryLabel");
+      if (iconEl) iconEl.textContent = "⏹️";
+      if (labelEl) labelEl.textContent = "Hentikan Bacaan";
+
+      readStoryWithFastAudioFallback(chunkQueue, currentSession);
+    }
+
+    // =========================================================
+    // 3. GAME STATE & CORE INTERACTION LOGIC
+    // =========================================================
+    let STORIES = generate100Stories();
+    let storyStates = {};
+    let currentStoryIdx = 0;
+    let activeTool = "asi";
+    let totalScore = 0;
+    let isGameOver = false;
+    let missionTimerInterval = null;
+    let missionSecondsLeft = MISSION_DURATION_SECONDS;
+
+    function createInitialStoryState(story) {
+      // Create 3 neutral cards with shuffled initial order 1, 2, 3
+      const baseCards = shuffleArray([
+        { id: "card-asi", role: "asi", text: story.asi },
+        { id: "card-m", role: "m", text: story.m },
+        { id: "card-ba", role: "ba", text: story.ba }
+      ]).map((c, idx) => ({
+        ...c,
+        order: idx + 1 // 1 = top, 2 = middle, 3 = bottom
+      }));
+
+      return {
+        found: { asi: null, m: null, ba: null },
+        wrongSegments: {},
+        cards: baseCards,
+        dndSolved: false,
+        timeExpired: false
+      };
+    }
+
+    function getStoryState(story) {
+      if (!storyStates[story.id]) {
+        storyStates[story.id] = createInitialStoryState(story);
+      }
+      return storyStates[story.id];
+    }
+
+    function updateScoreUI() {
+      const scoreEl = document.getElementById("totalScore");
+      if (scoreEl) {
+        scoreEl.textContent = `${totalScore} Poin`;
+        const parent = scoreEl.parentElement;
+        if (parent) {
+          parent.classList.remove("bg-amber-100", "border-amber-300", "text-amber-800", "bg-rose-100", "border-rose-400", "text-rose-700");
+          if (totalScore < 0) {
+            parent.classList.add("bg-rose-100", "border-rose-400", "text-rose-700");
+          } else {
+            parent.classList.add("bg-amber-100", "border-amber-300", "text-amber-800");
+          }
+        }
+      }
+    }
+
+    function triggerGameOver() {
+      if (isGameOver) return;
+      isGameOver = true;
+      stopMissionTimer();
+      stopStoryReading();
+      playSound("wrong");
+
+      const scoreText = document.getElementById("gameOverScoreText");
+      if (scoreText) scoreText.textContent = `Skor Akhir: ${totalScore} Poin`;
+
+      const modal = document.getElementById("gameOverModal");
+      if (modal) modal.classList.remove("hidden");
+
+      speakNotificationTts(`Permainan berakhir! Poin kamu minus ${Math.abs(totalScore)}. Ayo mulai permainan baru!`);
+    }
+
+    function addScore(delta) {
+      totalScore += delta; // Allowed to go negative
+      updateScoreUI();
+      if (totalScore < 0) {
+        triggerGameOver();
+      }
+    }
+
+    function toggleGuideModal(show) {
+      const modal = document.getElementById("guideModal");
+      if (!modal) return;
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    // =========================================================
+    // 4. TIMER MANAGEMENT (120 DETIK)
+    // =========================================================
+    function stopMissionTimer() {
+      if (missionTimerInterval) {
+        clearInterval(missionTimerInterval);
+        missionTimerInterval = null;
+      }
+    }
+
+    function updateTimerDisplays() {
+      const topEl = document.getElementById("topTimerDisplay");
+      const stepEl = document.getElementById("dndTimerDisplay");
+      const topBadge = document.getElementById("topTimerBadge");
+      const stepBadge = document.getElementById("timerBadge");
+
+      const safeSec = Math.max(0, missionSecondsLeft);
+      if (topEl) topEl.textContent = `${safeSec}s`;
+      if (stepEl) stepEl.textContent = `${safeSec} detik`;
+
+      const isUrgent = safeSec <= 15 && safeSec > 0;
+      if (topEl) topEl.classList.toggle("timer-urgent-overflow", isUrgent);
+      if (stepEl) stepEl.classList.toggle("timer-urgent-overflow", isUrgent);
+
+      if (topBadge) {
+        topBadge.classList.toggle("border-rose-500", isUrgent || safeSec === 0);
+        topBadge.classList.toggle("bg-rose-50", isUrgent || safeSec === 0);
+      }
+      if (stepBadge) {
+        stepBadge.classList.toggle("border-rose-400", isUrgent || safeSec === 0);
+        stepBadge.classList.toggle("bg-rose-50", isUrgent || safeSec === 0);
+      }
+    }
+
+    function startMissionTimer() {
+      stopMissionTimer();
+      missionSecondsLeft = MISSION_DURATION_SECONDS;
+      updateTimerDisplays();
+
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      if (state.dndSolved || isGameOver) return;
+
+      missionTimerInterval = setInterval(() => {
+        if (isGameOver) {
+          stopMissionTimer();
+          return;
+        }
+        const curStory = STORIES[currentStoryIdx];
+        const curState = getStoryState(curStory);
+        if (curState.dndSolved) {
+          stopMissionTimer();
+          return;
+        }
+
+        missionSecondsLeft = Math.max(0, missionSecondsLeft - 1);
+        updateTimerDisplays();
+
+        if (missionSecondsLeft <= 0) {
+          stopMissionTimer();
+          curState.timeExpired = true;
+          playSound("wrong");
+          showNotification("Waktu Habis!", "Waktu 120 detik habis. Tekan Ulangi Misi (-20 poin) atau pilih misi lain.", "error", "⏰");
+          speakNotificationTts("Waktu habis! Kamu bisa mengulang misi atau memilih cerita lainnya.");
+          const fb = document.getElementById("dndFeedback");
+          if (fb) {
+            fb.className = "rounded-2xl p-4 border-2 border-rose-300 bg-rose-50 text-rose-800 space-y-1 animate-pop";
+            fb.innerHTML = `<p class="font-display font-bold text-base">⏰ Waktu Misi Habis!</p><p class="text-xs sm:text-sm font-semibold">Tekan tombol <strong>🔄 Ulangi Misi (-20)</strong> untuk mencoba lagi atau pilih misi bacaan lain.</p>`;
+            fb.classList.remove("hidden");
+          }
+          renderDndPuzzle();
+        }
+      }, 1000);
+    }
+
+    // =========================================================
+    // 5. TOOL SELECTION & AUTO-ADVANCE (ASI -> M -> BA)
+    // =========================================================
+    function selectTool(tool, silent = false) {
+      const story = STORIES[currentStoryIdx];
+      if (story) {
+        const state = getStoryState(story);
+        if (state.dndSolved || isGameOver) return;
+      }
+
+      activeTool = tool;
+      const styles = {
+        asi: "ring-2 ring-amber-500 bg-amber-100 text-amber-950",
+        m: "ring-2 ring-sky-500 bg-sky-100 text-sky-950",
+        ba: "ring-2 ring-emerald-500 bg-emerald-100 text-emerald-950"
+      };
+      const inactive = "bg-white hover:bg-slate-50 border border-slate-200 text-slate-700";
+
+      ["asi", "m", "ba"].forEach(k => {
+        const btn = document.getElementById(`btn-${k}`);
+        if (!btn) return;
+        btn.className = `tool-btn font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer ${k === tool ? styles[k] : inactive}`;
+      });
+
+      if (!silent) playSound("select");
+    }
+
+    function autoAdvanceTool(state) {
+      const sequence = ["asi", "m", "ba"];
+      const currentIdx = sequence.indexOf(activeTool);
+      for (let offset = 1; offset <= 3; offset++) {
+        const nextTool = sequence[(currentIdx + offset) % 3];
+        if (!state.found[nextTool]) {
+          selectTool(nextTool, true);
+          return;
+        }
+      }
+    }
+
+    // =========================================================
+    // 6. RENDERING TABS, PASSAGE, ASIMBA MAP & ORDER CARDS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("storyTabs");
+      const counterBadge = document.getElementById("storyCounterBadge");
+      if (!container) return;
+
+      const solvedCount = STORIES.filter(s => getStoryState(s).dndSolved).length;
+      if (counterBadge) {
+        counterBadge.textContent = `Misi ${currentStoryIdx + 1} / ${STORIES.length} (${solvedCount} Selesai)`;
+      }
+
+      container.innerHTML = STORIES.map((story, idx) => {
+        const st = getStoryState(story);
+        const isCurrent = idx === currentStoryIdx;
+        const isLocked = st.dndSolved;
+
+        if (isLocked) {
+          return `
+            <button type="button" disabled
+              class="text-left px-2.5 py-2 rounded-xl border text-xs font-bold bg-emerald-50/80 border-emerald-200 text-emerald-700 opacity-75 cursor-not-allowed flex items-center justify-between gap-1.5"
+              title="Misi sudah selesai & terkunci">
+              <span class="truncate">${idx + 1}. ${story.title}</span>
+              <span class="shrink-0">🔒</span>
+            </button>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="loadStory(${idx})"
+            class="text-left px-2.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center justify-between gap-1.5 ${
+              isCurrent
+                ? "bg-sky-600 border-sky-700 text-white shadow-sm"
+                : "bg-white hover:bg-sky-50 border-slate-200 text-slate-700"
+            }">
+            <span class="truncate">${idx + 1}. ${story.title}</span>
+            ${isCurrent ? `<span class="shrink-0">🎯</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderPassage() {
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      const container = document.getElementById("passageContainer");
+      const titleEl = document.getElementById("storyTitle");
+      const metaEl = document.getElementById("storyMeta");
+      const headerLabel = document.getElementById("passageHeaderLabel");
+      const lockedBadge = document.getElementById("missionLockedBadge");
+
+      if (titleEl) titleEl.textContent = story.title;
+      if (metaEl) metaEl.textContent = `${story.category} • 4 Paragraf Utuh`;
+      if (headerLabel) headerLabel.innerHTML = `<span>📖</span> Teks Bacaan (4 Paragraf Utuh)`;
+      if (lockedBadge) lockedBadge.classList.toggle("hidden", !state.dndSolved);
+
+      // Render dynamic storybook illustration
+      renderStoryIllustration(story);
+
+      // Disable highlighter tool buttons if mission is locked
+      ["asi", "m", "ba"].forEach(k => {
+        const btn = document.getElementById(`btn-${k}`);
+        if (btn) {
+          btn.disabled = state.dndSolved || isGameOver;
+          btn.classList.toggle("opacity-50", state.dndSolved || isGameOver);
+          btn.classList.toggle("cursor-not-allowed", state.dndSolved || isGameOver);
+        }
+      });
+
+      if (!container) return;
+
+      container.innerHTML = story.paragraphs.map((p, pIdx) => {
+        const segHtml = p.segments.map(seg => {
+          let cls = "seg-btn";
+          if (state.found.asi === seg.id) cls += " hl-asi font-bold";
+          else if (state.found.m === seg.id) cls += " hl-m font-bold";
+          else if (state.found.ba === seg.id) cls += " hl-ba font-bold";
+          else if (seg.role === "extra" && state.wrongSegments[seg.id]) cls += " hl-extra";
+
+          if (state.dndSolved || isGameOver) {
+            return `<span id="${seg.id}" class="${cls} cursor-default">${seg.text}</span>`;
+          }
+          return `<span id="${seg.id}" onclick="handleSegmentClick('${seg.id}')" class="${cls}">${seg.text}</span>`;
+        }).join(" ");
+
+        return `
+          <p id="para-${pIdx}" class="leading-relaxed text-slate-800 py-1 px-1.5 rounded-xl">
+            ${segHtml}
+          </p>
+        `;
+      }).join("");
+    }
+
+    function updateAsimbaMap() {
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      const count = ["asi", "m", "ba"].filter(k => Boolean(state.found[k])).length;
+
+      const counterEl = document.getElementById("foundCounter");
+      if (counterEl) {
+        counterEl.textContent = `${count} / 3 Ditemukan`;
+        counterEl.className = count === 3
+          ? "text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"
+          : "text-xs font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full";
+      }
+
+      const mapText = (role, elId) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (state.found[role]) {
+          el.textContent = story[role];
+          el.className = "text-slate-800 font-bold";
+        } else {
+          el.textContent = "Belum distabilo...";
+          el.className = "text-slate-400 italic";
+        }
+      };
+
+      mapText("asi", "found-asi");
+      mapText("m", "found-m");
+      mapText("ba", "found-ba");
+    }
+
+    function showHighlightBanner(text, isSuccess) {
+      const fb = document.getElementById("highlightFeedback");
+      if (!fb) return;
+      if (highlightFeedbackTimer) clearTimeout(highlightFeedbackTimer);
+
+      fb.className = isSuccess
+        ? "rounded-xl p-3.5 text-sm font-bold flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 animate-pop"
+        : "rounded-xl p-3.5 text-sm font-bold flex items-center gap-2.5 bg-rose-50 border border-rose-200 text-rose-800 animate-pop";
+      fb.innerHTML = `<span>${isSuccess ? "✅" : "⚠️"}</span><span>${text}</span>`;
+      fb.classList.remove("hidden");
+
+      highlightFeedbackTimer = setTimeout(() => {
+        fb.classList.add("hidden");
+      }, 2600);
+    }
+
+    function handleSegmentClick(segId) {
+      if (isGameOver) return;
+      initAudio();
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      if (state.dndSolved || state.timeExpired) return;
+
+      let targetSeg = null;
+      for (const p of story.paragraphs) {
+        const found = p.segments.find(s => s.id === segId);
+        if (found) {
+          targetSeg = found;
+          break;
+        }
+      }
+      if (!targetSeg) return;
+
+      // Ignore if already highlighted correctly
+      if (state.found.asi === segId || state.found.m === segId || state.found.ba === segId) {
+        return;
+      }
+
+      if (targetSeg.role === activeTool) {
+        state.found[activeTool] = segId;
+        delete state.wrongSegments[segId];
+        renderPassage();
+        updateAsimbaMap();
+
+        const allFound = Boolean(state.found.asi && state.found.m && state.found.ba);
+        if (allFound) {
+          playSound("fanfare");
+          addScore(15);
+          showHighlightBanner("Mantap! Ketiga inti cerita (ASI, M, BA) sudah ditemukan (+15 Poin). Lanjut ke Langkah 2!", true);
+          showNotification("3 Inti Cerita Lengkap!", "Hebat! Poin bertambah +15. Sekarang susun urutan 1, 2, 3 di Langkah 2!", "success", "🎉");
+          speakNotificationTts("Mantap! Ketiga inti cerita lengkap, poin bertambah 15!");
+        } else {
+          playSound("correct");
+          addScore(10);
+          const roleLabels = { asi: "ASI (Apa & Siapa)", m: "M (Mengapa)", ba: "BA (Bagaimana Akhirnya)" };
+          showHighlightBanner(`Tepat! Bagian ${roleLabels[activeTool]} ditemukan (+10 Poin).`, true);
+          showNotification("Jawaban Benar!", `Bagian ${roleLabels[activeTool]} tepat! +10 Poin.`, "success", "🌟");
+          speakNotificationTts("Hebat! Jawabanmu benar, poin bertambah 10!");
+          // Auto-advance highlighter from ASI -> M -> BA
+          autoAdvanceTool(state);
+        }
+      } else {
+        // Wrong selection: -10 points, -5 seconds, and exact penalty TTS
+        // CRITICAL: Never cross out (red strikethrough) any sentence that is an ASI, M, or BA component
+        const isCoreComponent = targetSeg.role === "asi" || targetSeg.role === "m" || targetSeg.role === "ba";
+        if (!isCoreComponent) {
+          state.wrongSegments[segId] = true;
+        }
+
+        missionSecondsLeft = Math.max(0, missionSecondsLeft - 5);
+        updateTimerDisplays();
+        renderPassage();
+
+        playSound("wrong");
+        const penaltySpeech = `Kamu Salah! poin dikurangi 10. Waktunya tinggal: ${missionSecondsLeft} detik`;
+        const hintMsg = isCoreComponent
+          ? `Warna stabilo belum cocok untuk kalimat inti ini! Poin -10 dan waktu -5 detik (sisa ${missionSecondsLeft} detik).`
+          : `Kurang tepat! Poin -10 dan waktu -5 detik (sisa ${missionSecondsLeft} detik).`;
+        showHighlightBanner(hintMsg, false);
+        showNotification("Kamu Salah!", `Poin dikurangi 10. Sisa waktu: ${missionSecondsLeft} detik.`, "error", "❌");
+        addScore(-10);
+
+        if (!isGameOver) {
+          speakNotificationTts(penaltySpeech);
+        }
+      }
+    }
+
+    // =========================================================
+    // 7. STEP 2: ORDER SELECTION CARDS (1, 2, 3) WITH AUTO-SORT
+    // =========================================================
+    function setCardOrder(cardId, targetOrder) {
+      if (isGameOver) return;
+      initAudio();
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      if (state.dndSolved || state.timeExpired) return;
+
+      const selectedCard = state.cards.find(c => c.id === cardId);
+      if (!selectedCard || selectedCard.order === targetOrder) return;
+
+      const oldOrder = selectedCard.order;
+      const swapCard = state.cards.find(c => c.order === targetOrder);
+      if (swapCard) {
+        swapCard.order = oldOrder;
+      }
+      selectedCard.order = targetOrder;
+
+      playSound("select");
+      renderDndPuzzle();
+    }
+
+    function renderDndPuzzle() {
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      const container = document.getElementById("dndSingleRow");
+      const checkBtn = document.getElementById("checkDndBtn");
+      const resetBtn = document.getElementById("resetDndBtn");
+      if (!container) return;
+
+      // Always auto-sort cards vertically: 1 (top), 2 (middle), 3 (bottom)
+      const sortedCards = state.cards.slice().sort((a, b) => a.order - b.order);
+      const isLocked = state.dndSolved || isGameOver;
+      const isDisabled = isLocked || state.timeExpired;
+
+      if (checkBtn) {
+        checkBtn.disabled = isDisabled;
+        checkBtn.classList.toggle("opacity-50", isDisabled);
+        checkBtn.classList.toggle("cursor-not-allowed", isDisabled);
+        checkBtn.classList.toggle("btn-glow-pulse", !isDisabled);
+      }
+
+      if (resetBtn) {
+        resetBtn.disabled = isLocked;
+        resetBtn.classList.toggle("opacity-50", isLocked);
+        resetBtn.classList.toggle("cursor-not-allowed", isLocked);
+      }
+
+      const posLabels = {
+        1: "Posisi Atas • Urutan 1 (ASI)",
+        2: "Posisi Tengah • Urutan 2 (M)",
+        3: "Posisi Bawah • Urutan 3 (BA)"
+      };
+
+      container.innerHTML = sortedCards.map(card => {
+        const orderButtons = [1, 2, 3].map(num => {
+          const isSelected = card.order === num;
+          return `
+            <button type="button"
+              ${isDisabled ? "disabled" : `onclick="setCardOrder('${card.id}', ${num})"`}
+              class="w-10 h-10 rounded-xl font-display font-bold text-sm transition flex items-center justify-center border-2 ${
+                isSelected
+                  ? "bg-indigo-600 border-indigo-700 text-white shadow-md scale-105"
+                  : "bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-600"
+              } ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}">
+              ${num}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="order-card bg-white border-2 ${
+            state.dndSolved ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200 hover:border-indigo-300"
+          } rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1 space-y-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider ${
+                state.dndSolved ? "text-emerald-700 bg-emerald-100" : "text-indigo-700 bg-indigo-50"
+              } px-2 py-0.5 rounded-md">
+                ${posLabels[card.order]}
+              </span>
+              <p class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${card.text}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+              <span class="text-[11px] font-bold text-slate-400 mr-1">Urutan:</span>
+              ${orderButtons}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetDndPuzzle() {
+      if (isGameOver) return;
+      initAudio();
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      if (state.dndSolved) return;
+
+      // Penalty -20 points whenever Repeat Mission is clicked on Step 2
+      playSound("wrong");
+      showNotification("Ulangi Misi (-20 Poin)", "Poin dikurangi 20 karena mengulang misi di Langkah 2.", "warning", "🔄");
+      addScore(-20);
+      if (isGameOver) return;
+
+      speakNotificationTts("Misi diulang, poin dikurangi 20.");
+
+      // Reshuffle cards and restart timer
+      state.timeExpired = false;
+      const reshuffled = shuffleArray(state.cards).map((c, idx) => ({ ...c, order: idx + 1 }));
+      state.cards = reshuffled;
+
+      const fb = document.getElementById("dndFeedback");
+      if (fb) fb.classList.add("hidden");
+
+      renderDndPuzzle();
+      startMissionTimer();
+    }
+
+    function checkDndOrder() {
+      if (isGameOver) return;
+      initAudio();
+      const story = STORIES[currentStoryIdx];
+      const state = getStoryState(story);
+      if (state.dndSolved || state.timeExpired) return;
+
+      const sorted = state.cards.slice().sort((a, b) => a.order - b.order);
+      const isCorrect = sorted[0].role === "asi" && sorted[1].role === "m" && sorted[2].role === "ba";
+      const fb = document.getElementById("dndFeedback");
+
+      if (isCorrect) {
+        state.dndSolved = true;
+        stopMissionTimer();
+        playSound("fanfare");
+        addScore(25);
+
+        renderTabs();
+        renderPassage();
+        renderDndPuzzle();
+
+        if (fb) {
+          fb.className = "rounded-2xl p-4 border-2 border-emerald-300 bg-emerald-50 text-emerald-900 space-y-1.5 animate-pop";
+          fb.innerHTML = `
+            <p class="font-display font-bold text-base">🎉 Luar Biasa! Susunan ASI → M → BA Benar! (+25 Poin)</p>
+            <p class="text-xs sm:text-sm font-semibold">Misi ini sekarang <strong>terkunci selesai (🔒)</strong>. Membuka misi berikutnya...</p>
+          `;
+          fb.classList.remove("hidden");
+        }
+
+        showNotification("Susunan Benar! (+25 Poin)", "Luar biasa! Misi selesai dan terkunci.", "success", "🏆");
+        speakNotificationTts("Luar biasa! Susunan A S I, M, B A benar! Poin bertambah 25!");
+
+        // Auto-advance to the next unlocked mission after a short pause
+        setTimeout(() => {
+          if (isGameOver) return;
+          const nextIdx = findNextUnlockedStoryIndex(currentStoryIdx);
+          if (nextIdx !== -1) {
+            loadStory(nextIdx, true);
+          } else {
+            showNotification("Semua 100 Misi Selesai!", "Kamu Detektif Inti Cerita terbaik!", "success", "👑");
+            speakNotificationTts("Selamat! Semua misi cerita telah berhasil kamu selesaikan!");
+          }
+        }, 2300);
+      } else {
+        missionSecondsLeft = Math.max(0, missionSecondsLeft - 5);
+        updateTimerDisplays();
+        playSound("wrong");
+
+        const penaltySpeech = `Kamu Salah! poin dikurangi 10. Waktunya tinggal: ${missionSecondsLeft} detik`;
+        if (fb) {
+          fb.className = "rounded-2xl p-4 border-2 border-rose-300 bg-rose-50 text-rose-900 space-y-1 animate-pop";
+          fb.innerHTML = `
+            <p class="font-display font-bold text-base">❌ Urutan Belum Tepat! (-10 Poin &amp; -5 Detik)</p>
+            <p class="text-xs sm:text-sm font-semibold">Pastikan <strong>Urutan 1 (Atas) = ASI</strong>, <strong>Urutan 2 (Tengah) = M</strong>, dan <strong>Urutan 3 (Bawah) = BA</strong>. Sisa waktu: ${missionSecondsLeft} detik.</p>
+          `;
+          fb.classList.remove("hidden");
+        }
+
+        showNotification("Urutan Salah!", `Poin -10. Sisa waktu: ${missionSecondsLeft} detik.`, "error", "❌");
+        addScore(-10);
+
+        if (!isGameOver) {
+          speakNotificationTts(penaltySpeech);
+        }
+      }
+    }
+
+    function findNextUnlockedStoryIndex(fromIdx) {
+      for (let i = fromIdx + 1; i < STORIES.length; i++) {
+        if (!getStoryState(STORIES[i]).dndSolved) return i;
+      }
+      for (let i = 0; i < fromIdx; i++) {
+        if (!getStoryState(STORIES[i]).dndSolved) return i;
+      }
+      return -1;
+    }
+
+    // =========================================================
+    // 8. STORY LOADING, SHUFFLING & RESTART GAME
+    // =========================================================
+    function loadStory(idx, announceStart = true) {
+      if (isGameOver) return;
+      if (idx < 0 || idx >= STORIES.length) return;
+
+      const targetStory = STORIES[idx];
+      const targetState = getStoryState(targetStory);
+
+      // Strictly block reopening locked/completed missions
+      if (targetState.dndSolved) {
+        showNotification("Misi Terkunci 🔒", "Soal ini sudah dijawab dan terkunci hingga aplikasi dimuat ulang.", "warning", "🔒");
+        return;
+      }
+
+      stopStoryReading();
+      currentStoryIdx = idx;
+
+      const dndFb = document.getElementById("dndFeedback");
+      if (dndFb) dndFb.classList.add("hidden");
+      const hlFb = document.getElementById("highlightFeedback");
+      if (hlFb) hlFb.classList.add("hidden");
+
+      // Pick first unfound tool (ASI -> M -> BA)
+      if (!targetState.found.asi) selectTool("asi", true);
+      else if (!targetState.found.m) selectTool("m", true);
+      else if (!targetState.found.ba) selectTool("ba", true);
+      else selectTool("asi", true);
+
+      renderTabs();
+      renderPassage();
+      updateAsimbaMap();
+      renderDndPuzzle();
+      startMissionTimer();
+
+      if (announceStart) {
+        playSound("start");
+        speakNotificationTts(`Misi ${idx + 1} dimulai! Ayo temukan inti cerita A S I, M, dan B A!`);
+      }
+    }
+
+    function shuffleAndReloadAllStories() {
+      if (isGameOver) return;
+      initAudio();
+      stopStoryReading();
+
+      // Shuffle story order while strictly keeping solved/locked states intact
+      STORIES = shuffleArray(STORIES);
+      const nextAvailable = STORIES.findIndex(s => !getStoryState(s).dndSolved);
+
+      if (nextAvailable === -1) {
+        showNotification("Semua Misi Terkunci 🔒", "Seluruh 100 misi sudah selesai. Muat ulang halaman untuk bermain dari awal.", "success", "🏆");
+        renderTabs();
+        return;
+      }
+
+      playSound("start");
+      showNotification("Cerita Diacak Ulang!", "Daftar 100 cerita diacak (misi selesai tetap terkunci).", "info", "🔀");
+      loadStory(nextAvailable, true);
+    }
+
+    function restartWholeGame() {
+      initAudio();
+      stopStoryReading();
+      stopMissionTimer();
+
+      isGameOver = false;
+      totalScore = 0;
+      storyStates = {};
+      STORIES = generate100Stories();
+      currentStoryIdx = 0;
+
+      const modal = document.getElementById("gameOverModal");
+      if (modal) modal.classList.add("hidden");
+
+      updateScoreUI();
+      loadStory(0, false);
+      playSound("start");
+      showNotification("Permainan Baru Dimulai!", "Skor kembali ke 0. Ayo temukan ASI, M, dan BA!", "info", "🚀");
+      speakNotificationTts("Kuis dimulai! Ayo temukan inti cerita A S I, M, dan B A!");
+    }
+
+    // Unlock & speak initial quiz greeting on first user tap if browser blocked autoplay
+    function handleFirstInteraction() {
+      initAudio();
+      if (!hasAnnouncedStart && !isGameOver) {
+        hasAnnouncedStart = true;
+        playSound("start");
+        speakNotificationTts("Kuis dimulai! Ayo temukan inti cerita A S I, M, dan B A!");
+      }
+      document.removeEventListener("pointerdown", handleFirstInteraction);
+      document.removeEventListener("keydown", handleFirstInteraction);
+    }
+
+    function initApp() {
+      updateScoreUI();
+      loadStory(0, false);
+      document.addEventListener("pointerdown", handleFirstInteraction, { once: true });
+      document.addEventListener("keydown", handleFirstInteraction, { once: true });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
+```
