@@ -1345,7 +1345,7 @@
               <span>🎨</span> Visualisasi Cerita: <span class="text-slate-700">${story.title}</span>
             </span>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full" title="Taruh video_${story.id}.mp4 atau ${scene}.mp4 di folder yang sama dengan index.html">
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full" title="Unggah video tema ke folder mp4/${scene}.mp4">
                 ${p.badge} • ${story.category}
               </span>
               <label class="text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-0.5 rounded-full cursor-pointer transition flex items-center gap-1" title="Unggah atau uji putar video lokal (.mp4 / .webm)">
@@ -1449,10 +1449,16 @@
         return;
       }
 
-      // 2. Cek otomatis file video di root directory yang sama dengan index.html:
-      //    Prioritas 1: ./video_{id}.mp4 (misal: video_1.mp4)
-      //    Prioritas 2: ./{scene}.mp4    (misal: garden.mp4, library.mp4, bike.mp4)
-      const candidates = [`./video_${story.id}.mp4`, `./${story.scene || "garden"}.mp4`];
+      // 2. Cek otomatis file video per tema di dalam folder /mp4:
+      //    Prioritas 1: ./mp4/{tema}.mp4 (aman untuk hosting root maupun subfolder)
+      //    Prioritas 2: /mp4/{tema}.mp4  (jalur absolut root /mp4)
+      //    Prioritas 3: ./mp4/video_{id}.mp4 (opsional jika suatu saat ingin per nomor cerita)
+      const sceneName = story.scene || "garden";
+      const candidates = [
+        `./mp4/${sceneName}.mp4`,
+        `/mp4/${sceneName}.mp4`,
+        `./mp4/video_${story.id}.mp4`
+      ];
       let attempt = 0;
 
       const tryNextCandidate = () => {
@@ -1478,12 +1484,6 @@
       };
 
       tryNextCandidate();
-    }
-
-    function renderStoryIllustration(story) {
-      const container = document.getElementById("storyIllustrationContainer");
-      if (!container || !story) return;
-      container.innerHTML = getSceneIllustrationSvg(story);
     }
 
     // =========================================================
@@ -2741,4 +2741,4 @@
     }
   </script>
 </body>
-</html>
+</html
