@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -268,7 +269,7 @@
         <div>
           <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-2.5 py-1 rounded-lg mb-1">LANGKAH 1 • STABILO INTI CERITA</span>
           <h2 id="storyTitle" class="text-xl sm:text-2xl font-bold text-slate-800">Judul Bacaan</h2>
-          <p id="storyMeta" class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Kategori bacaan • 4 Paragraf Utuh</p>
+          <p id="storyMeta" class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 flex flex-wrap items-center gap-1.5">Kategori bacaan • 4 Paragraf Utuh</p>
         </div>
         <span id="missionLockedBadge" class="hidden text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-xl">
           🔒 Misi Selesai &amp; Terkunci
@@ -311,14 +312,22 @@
           <span id="passageHeaderLabel" class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
             <span>📖</span> Teks Bacaan (4 Paragraf Utuh)
           </span>
-          <button type="button" id="readStoryBtn" onclick="toggleReadStory()"
-            class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition cursor-pointer">
-            <span id="readStoryIcon">🔊</span>
-            <span id="readStoryLabel">Bacakan Cerita</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="copyStoryBtn" onclick="copyFullStoryText()"
+              class="bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition cursor-pointer"
+              title="Salin seluruh blok cerita (4 paragraf utuh)">
+              <span id="copyStoryIcon">📋</span>
+              <span id="copyStoryLabel">Salin Cerita</span>
+            </button>
+            <button type="button" id="readStoryBtn" onclick="toggleReadStory()"
+              class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition cursor-pointer">
+              <span id="readStoryIcon">🔊</span>
+              <span id="readStoryLabel">Bacakan Cerita</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Visualisasi Gambaran Cerita (Dynamic SVG Storybook Illustration) -->
+        <!-- Visualisasi Gambaran Cerita (Video /mp4/{tema}.mp4 atau Fallback SVG) -->
         <div id="storyIllustrationContainer" class="w-full rounded-2xl overflow-hidden border border-amber-200/80 bg-white shadow-sm">
           <!-- Rendered dynamically per story -->
         </div>
@@ -410,7 +419,7 @@
         <button type="button" onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 cursor-pointer">✕</button>
       </div>
       <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
-        <li><strong>Baca atau Dengarkan 3–4 Paragraf:</strong> Letak <strong>ASI</strong>, <strong>M</strong>, dan <strong>BA</strong> bisa muncul di paragraf mana saja secara acak!</li>
+        <li><strong>Baca atau Dengarkan 4 Paragraf:</strong> Pahami alur cerita secara utuh bersama visualisasi dan clue tema <code>#tema</code>.</li>
         <li><strong>Stabilo 3 Inti (ASIMBA):</strong> Tandai <strong>ASI</strong> (Apa/Siapa), <strong>M</strong> (Mengapa), dan <strong>BA</strong> (Bagaimana Akhirnya). Stabilo otomatis pindah ke warna berikutnya saat benar.</li>
         <li><strong>Pilih Urutan Kartu 1, 2, 3:</strong> Di Langkah 2, ketuk angka <strong>1</strong> (Atas/ASI), <strong>2</strong> (Tengah/M), dan <strong>3</strong> (Bawah/BA). Kartu otomatis tersusun ulang!</li>
         <li><strong>Hati-hati Poin Minus:</strong> Salah memilih mengurangi <strong>10 poin</strong> dan <strong>5 detik</strong>. Mengulang misi di Langkah 2 mengurangi <strong>20 poin</strong>. Jika total poin minus, permainan otomatis berakhir!</li>
@@ -1066,7 +1075,7 @@
         const name = NAMES_POOL[(i * 3) % NAMES_POOL.length];
         const place = PLACES_POOL[(i * 7) % PLACES_POOL.length];
         const variantNum = Math.floor(i / DYNAMIC_THEMES.length);
-        const title = `${theme.titleFmt(name, place)}${variantNum > 1 ? ` #${variantNum}` : ""}`;
+        const title = `${theme.titleFmt(name, place)}${variantNum > 1 ? ` (${variantNum})` : ""}`;
         list.push(
           buildStructuredStory(
             i + 1,
@@ -1084,7 +1093,7 @@
     }
 
     // =========================================================
-    // 2B. DYNAMIC STORYBOOK SVG ILLUSTRATION ENGINE
+    // 2B. DYNAMIC STORYBOOK SVG ILLUSTRATION & /mp4 VIDEO ENGINE
     // =========================================================
     function getSceneIllustrationSvg(story) {
       const scene = story.scene || "garden";
@@ -1309,7 +1318,7 @@
 
       return `
         <div class="relative w-full">
-          <!-- Embedded Video Player (Otomatis aktif jika video tersedia di root directory atau dipilih lokal) -->
+          <!-- Embedded Video Player (Otomatis aktif jika video tersedia di /mp4/{tema}.mp4 atau dipilih lokal) -->
           <div id="storyVideoWrapper" class="hidden bg-slate-950 w-full">
             <video id="storyEmbeddedVideo" class="w-full max-h-72 mx-auto block" controls playsinline preload="metadata">
               Browser Anda tidak mendukung pemutaran video HTML5.
@@ -1339,13 +1348,16 @@
             </svg>
           </div>
 
-          <!-- Footer Bar Visualisasi + Pemilih Video Lokal -->
+          <!-- Footer Bar Visualisasi + Clue Tema # + Pemilih Video Lokal -->
           <div class="bg-white/95 backdrop-blur px-3.5 py-2 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2">
             <span id="visualModeLabel" class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
               <span>🎨</span> Visualisasi Cerita: <span class="text-slate-700">${story.title}</span>
             </span>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full" title="Unggah video tema ke folder mp4/${scene}.mp4">
+              <span class="text-[11px] font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200 px-2.5 py-0.5 rounded-full" title="Clue tema & nama file video: /mp4/${scene}.mp4">
+                #${scene}
+              </span>
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
                 ${p.badge} • ${story.category}
               </span>
               <label class="text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-0.5 rounded-full cursor-pointer transition flex items-center gap-1" title="Unggah atau uji putar video lokal (.mp4 / .webm)">
@@ -1450,9 +1462,6 @@
       }
 
       // 2. Cek otomatis file video per tema di dalam folder /mp4:
-      //    Prioritas 1: ./mp4/{tema}.mp4 (aman untuk hosting root maupun subfolder)
-      //    Prioritas 2: /mp4/{tema}.mp4  (jalur absolut root /mp4)
-      //    Prioritas 3: ./mp4/video_{id}.mp4 (opsional jika suatu saat ingin per nomor cerita)
       const sceneName = story.scene || "garden";
       const candidates = [
         `./mp4/${sceneName}.mp4`,
@@ -2021,6 +2030,71 @@
       readStoryWithFastAudioFallback(chunkQueue, currentSession);
     }
 
+    let copyStoryResetTimer = null;
+
+    // Copy full story block (title + all 4 paragraphs) to clipboard
+    async function copyFullStoryText() {
+      initAudio();
+      const story = STORIES[currentStoryIdx];
+      if (!story || !story.paragraphs) return;
+
+      const paragraphsText = story.paragraphs
+        .map(p => p.segments.map(s => (s.text || "").trim()).join(" ").trim())
+        .filter(Boolean)
+        .join("\n\n");
+
+      const fullStoryText = `${story.title}\n\n${paragraphsText}`;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(fullStoryText);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      // Fallback copy method for mobile WebViews or local file:// contexts
+      if (!copied) {
+        try {
+          const tempArea = document.createElement("textarea");
+          tempArea.value = fullStoryText;
+          tempArea.setAttribute("readonly", "");
+          tempArea.style.position = "fixed";
+          tempArea.style.top = "-9999px";
+          tempArea.style.left = "-9999px";
+          document.body.appendChild(tempArea);
+          tempArea.focus();
+          tempArea.select();
+          tempArea.setSelectionRange(0, fullStoryText.length);
+          copied = document.execCommand("copy");
+          document.body.removeChild(tempArea);
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        playSound("select");
+        showNotification("Cerita Disalin!", `Judul dan seluruh 4 paragraf "${story.title}" siap di-paste.`, "success", "📋");
+
+        const iconEl = document.getElementById("copyStoryIcon");
+        const labelEl = document.getElementById("copyStoryLabel");
+        if (copyStoryResetTimer) clearTimeout(copyStoryResetTimer);
+        if (iconEl) iconEl.textContent = "✅";
+        if (labelEl) labelEl.textContent = "Tersalin!";
+
+        copyStoryResetTimer = setTimeout(() => {
+          if (iconEl) iconEl.textContent = "📋";
+          if (labelEl) labelEl.textContent = "Salin Cerita";
+        }, 2000);
+      } else {
+        playSound("wrong");
+        showNotification("Gagal Menyalin", "Browser membatasi akses clipboard otomatis. Silakan blok teks cerita secara manual.", "warning", "⚠️");
+      }
+    }
+
     // =========================================================
     // 3. GAME STATE & CORE INTERACTION LOGIC
     // =========================================================
@@ -2243,7 +2317,7 @@
           return `
             <button type="button" disabled
               class="text-left px-2.5 py-2 rounded-xl border text-xs font-bold bg-emerald-50/80 border-emerald-200 text-emerald-700 opacity-75 cursor-not-allowed flex items-center justify-between gap-1.5"
-              title="Misi sudah selesai & terkunci">
+              title="Misi sudah selesai & terkunci (#${story.scene})">
               <span class="truncate">${idx + 1}. ${story.title}</span>
               <span class="shrink-0">🔒</span>
             </button>
@@ -2256,7 +2330,8 @@
               isCurrent
                 ? "bg-sky-600 border-sky-700 text-white shadow-sm"
                 : "bg-white hover:bg-sky-50 border-slate-200 text-slate-700"
-            }">
+            }"
+            title="Tema: #${story.scene}">
             <span class="truncate">${idx + 1}. ${story.title}</span>
             ${isCurrent ? `<span class="shrink-0">🎯</span>` : ""}
           </button>
@@ -2274,11 +2349,18 @@
       const lockedBadge = document.getElementById("missionLockedBadge");
 
       if (titleEl) titleEl.textContent = story.title;
-      if (metaEl) metaEl.textContent = `${story.category} • 4 Paragraf Utuh`;
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <span class="inline-flex items-center bg-indigo-100 text-indigo-800 border border-indigo-200 font-extrabold px-2 py-0.5 rounded-md text-xs" title="Clue tema cerita & nama video di folder /mp4">
+            #${story.scene}
+          </span>
+          <span>${story.category} • 4 Paragraf Utuh</span>
+        `;
+      }
       if (headerLabel) headerLabel.innerHTML = `<span>📖</span> Teks Bacaan (4 Paragraf Utuh)`;
       if (lockedBadge) lockedBadge.classList.toggle("hidden", !state.dndSolved);
 
-      // Render dynamic storybook illustration
+      // Render dynamic storybook illustration / /mp4 video
       renderStoryIllustration(story);
 
       // Disable highlighter tool buttons if mission is locked
@@ -2741,4 +2823,4 @@
     }
   </script>
 </body>
-</html
+</html>
