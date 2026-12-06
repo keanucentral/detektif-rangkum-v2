@@ -1,2 +1,2 @@
-# detektif-rangkum-v2
+# detektif-rangkum-beta
 Detektif Rangkum versi ke-2
