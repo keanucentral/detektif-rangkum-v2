@@ -210,6 +210,24 @@
         </div>
       </div>
     </div>
+
+    <!-- Level Info Sub-Bar (Tepat di bawah tombol pengaturan suara & notifikasi) -->
+    <div class="border-t border-indigo-100/80 bg-indigo-50/70">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shrink-0">🎯</span>
+          <div class="min-w-0">
+            <p id="bottomLevelLabel" class="font-display font-bold text-xs sm:text-sm text-indigo-950 leading-tight truncate">Level 3 • Mahir (4 Paragraf)</p>
+            <p id="bottomLevelDesc" class="text-[11px] sm:text-xs text-slate-500 font-semibold hidden sm:block">Tingkat kesulitan aktif menentukan jumlah paragraf pada cerita.</p>
+          </div>
+        </div>
+        <button type="button" id="bottomLevelBtn" onclick="openLevelModal(true)" title="Ubah Level Kesulitan"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3 py-1.5 rounded-xl shadow-sm transition cursor-pointer flex items-center gap-1.5 shrink-0">
+          <span>⚙️</span>
+          <span>Ubah Level</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <!-- Main Workspace -->
@@ -261,7 +279,12 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <!-- Dropdown 1: Filter Tema Video -->
         <div class="space-y-1">
-          <label for="themeFilterSelect" class="block text-xs font-bold text-slate-600">🎬 Filter Tema Video (#tema):</label>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <label for="themeFilterSelect" class="block text-xs font-bold text-slate-600">🎬 Filter Tema Video (#tema):</label>
+            <span class="text-[11px] font-bold text-slate-500">
+              <span class="text-indigo-700">🎬 Ada Video</span> • <span class="text-amber-700">🖼️ Tanpa Video</span>
+            </span>
+          </div>
           <select id="themeFilterSelect" onchange="handleThemeFilterChange(this.value)"
             class="w-full bg-slate-50 hover:bg-white focus:bg-white border-2 border-slate-200 focus:border-indigo-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 outline-none transition cursor-pointer">
             <!-- Populated by JS -->
@@ -426,24 +449,6 @@
     </section>
 
   </main>
-
-  <!-- Bottom Level Info Bar (Dipindahkan ke bawah agar timer di header tidak terpotong) -->
-  <footer class="bg-white/95 backdrop-blur border-t border-indigo-100 mt-auto shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg shrink-0">🎯</span>
-        <div>
-          <p id="bottomLevelLabel" class="font-display font-bold text-sm text-indigo-950 leading-tight">Level 3 • Mahir (4 Paragraf)</p>
-          <p id="bottomLevelDesc" class="text-xs text-slate-500 font-semibold">Tingkat kesulitan aktif menentukan jumlah paragraf pada cerita.</p>
-        </div>
-      </div>
-      <button type="button" id="bottomLevelBtn" onclick="openLevelModal(true)" title="Ubah Level Kesulitan"
-        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition cursor-pointer flex items-center gap-1.5">
-        <span>⚙️</span>
-        <span>Ubah Level</span>
-      </button>
-    </div>
-  </footer>
 
   <!-- Formula Guide Modal -->
   <div id="guideModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -1543,6 +1548,7 @@
         videoEl.src = objectUrl;
         videoEl.load();
         activateStoryVideoView(story, "Video Lokal");
+        renderTabs();
         showNotification("Video Dimuat!", `File "${file.name}" siap diputar di kolom visualisasi.`, "success", "🎬");
       }
     }
@@ -1588,6 +1594,10 @@
 
       videoEl.onloadedmetadata = () => {
         if (STORIES[currentStoryIdx] && STORIES[currentStoryIdx].id === story.id) {
+          if (themeVideoStatus[sceneName] !== true) {
+            themeVideoStatus[sceneName] = true;
+            renderTabs();
+          }
           activateStoryVideoView(story, "Video Cerita");
         }
       };
@@ -2238,11 +2248,92 @@
     let currentLevel = 3; // 1 = 2 paragraf, 2 = 3 paragraf, 3 = 4 paragraf
     let hasChosenInitialLevel = false;
     let selectedThemeFilter = "all";
+    let themeVideoStatus = {}; // key: scene -> boolean (true = ada video, false = tanpa video)
     let activeTool = "asi";
     let totalScore = 0;
     let isGameOver = false;
     let missionTimerInterval = null;
     let missionSecondsLeft = MISSION_DURATION_SECONDS;
+
+    // Deteksi ketersediaan file video per tema di folder /mp4 untuk penanda pada dropdown
+    function checkVideoUrlAvailable(url) {
+      return new Promise(resolve => {
+        const probeWithVideoEl = () => {
+          try {
+            const v = document.createElement("video");
+            v.preload = "metadata";
+            v.muted = true;
+            let settled = false;
+            const done = (ok) => {
+              if (settled) return;
+              settled = true;
+              v.onloadedmetadata = null;
+              v.onerror = null;
+              v.removeAttribute("src");
+              try { v.load(); } catch (e) {}
+              resolve(ok);
+            };
+            const timer = setTimeout(() => done(false), 3000);
+            v.onloadedmetadata = () => { clearTimeout(timer); done(true); };
+            v.onerror = () => { clearTimeout(timer); done(false); };
+            v.src = url;
+          } catch (e) {
+            resolve(false);
+          }
+        };
+
+        if (window.location && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+          fetch(url, { method: "HEAD", cache: "no-store" })
+            .then(res => {
+              if (res.ok) {
+                const ct = (res.headers.get("content-type") || "").toLowerCase();
+                if (!ct.includes("text/html")) {
+                  resolve(true);
+                  return;
+                }
+              }
+              if (res.status === 405) {
+                probeWithVideoEl();
+              } else {
+                resolve(false);
+              }
+            })
+            .catch(() => probeWithVideoEl());
+        } else {
+          probeWithVideoEl();
+        }
+      });
+    }
+
+    async function probeAllThemeVideos() {
+      const themeKeys = Object.keys(THEME_LABELS);
+      const checks = themeKeys.map(async key => {
+        if (themeVideoStatus[key] === true) return;
+        const foundRelative = await checkVideoUrlAvailable(`./mp4/${key}.mp4`);
+        if (foundRelative) {
+          themeVideoStatus[key] = true;
+          return;
+        }
+        const foundRoot = await checkVideoUrlAvailable(`/mp4/${key}.mp4`);
+        themeVideoStatus[key] = Boolean(foundRoot);
+      });
+
+      await Promise.all(checks);
+      renderTabs();
+    }
+
+    function storyHasVideo(story) {
+      if (!story) return false;
+      return Boolean(customStoryVideoUrls[story.id] || themeVideoStatus[story.scene] === true);
+    }
+
+    function themeHasVideo(themeKey, themeItems) {
+      if (themeVideoStatus[themeKey] === true) return true;
+      if (Array.isArray(themeItems)) {
+        return themeItems.some(item => Boolean(customStoryVideoUrls[item.story.id]));
+      }
+      return false;
+    }
 
     // Return 2, 3, or 4 coherent paragraphs according to difficulty level without repeating sentences
     function getDisplayedParagraphs(story, level = currentLevel) {
@@ -2552,19 +2643,24 @@
       });
 
       const sortedThemeKeys = Object.keys(themeMap).sort();
+      const videoThemeCount = sortedThemeKeys.filter(k => themeHasVideo(k, themeMap[k])).length;
+      const noVideoThemeCount = sortedThemeKeys.length - videoThemeCount;
 
-      // 1. Populate Video Theme Filter Dropdown
+      // 1. Populate Video Theme Filter Dropdown with video vs non-video indicators
       if (themeSelect) {
         const themeOptions = [
-          `<option value="all">🎬 Semua Tema Video (${sortedThemeKeys.length} Tema • ${STORIES.length} Cerita)</option>`
+          `<option value="all">📚 Semua Tema (${videoThemeCount} 🎬 Ada Video • ${noVideoThemeCount} 🖼️ Tanpa Video)</option>`
         ];
         sortedThemeKeys.forEach(key => {
           const label = THEME_LABELS[key] || key;
           const totalInTheme = themeMap[key].length;
           const solvedInTheme = themeMap[key].filter(item => getStoryState(item.story).dndSolved).length;
+          const hasVid = themeHasVideo(key, themeMap[key]);
+          const vidPrefix = hasVid ? "🎬" : "🖼️";
+          const vidTag = hasVid ? "[Ada Video]" : "[Tanpa Video]";
           const statusSuffix = solvedInTheme > 0 ? ` • ${solvedInTheme}/${totalInTheme} 🔒` : ` • ${totalInTheme} cerita`;
           themeOptions.push(
-            `<option value="${key}">#${key} — ${label}${statusSuffix}</option>`
+            `<option value="${key}">${vidPrefix} #${key} — ${label} ${vidTag}${statusSuffix}</option>`
           );
         });
         themeSelect.innerHTML = themeOptions.join("");
@@ -2576,13 +2672,16 @@
         if (selectedThemeFilter === "all") {
           storySelect.innerHTML = sortedThemeKeys.map(key => {
             const label = THEME_LABELS[key] || key;
+            const hasVidTheme = themeHasVideo(key, themeMap[key]);
+            const groupBadge = hasVidTheme ? "🎬 [Ada Video]" : "🖼️ [Tanpa Video]";
             const opts = themeMap[key].map(({ story, idx }) => {
               const st = getStoryState(story);
               const isLocked = st.dndSolved;
               const isSelected = idx === currentStoryIdx ? "selected" : "";
-              return `<option value="${idx}" ${isSelected} ${isLocked ? "disabled" : ""}>${idx + 1}. ${story.title}${isLocked ? " 🔒 (Selesai)" : ""}</option>`;
+              const itemIcon = storyHasVideo(story) ? "🎬" : "🖼️";
+              return `<option value="${idx}" ${isSelected} ${isLocked ? "disabled" : ""}>${itemIcon} ${idx + 1}. ${story.title}${isLocked ? " 🔒 (Selesai)" : ""}</option>`;
             }).join("");
-            return `<optgroup label="#${key} — ${label}">${opts}</optgroup>`;
+            return `<optgroup label="${groupBadge} #${key} — ${label}">${opts}</optgroup>`;
           }).join("");
         } else {
           const items = themeMap[selectedThemeFilter] || [];
@@ -2590,7 +2689,10 @@
             const st = getStoryState(story);
             const isLocked = st.dndSolved;
             const isSelected = idx === currentStoryIdx ? "selected" : "";
-            return `<option value="${idx}" ${isSelected} ${isLocked ? "disabled" : ""}>${idx + 1}. ${story.title} (#${story.scene})${isLocked ? " 🔒 (Selesai)" : ""}</option>`;
+            const hasVidStory = storyHasVideo(story);
+            const itemIcon = hasVidStory ? "🎬" : "🖼️";
+            const itemTag = hasVidStory ? "[Video]" : "[Ilustrasi]";
+            return `<option value="${idx}" ${isSelected} ${isLocked ? "disabled" : ""}>${itemIcon} ${idx + 1}. ${story.title} (#${story.scene}) ${itemTag}${isLocked ? " 🔒 (Selesai)" : ""}</option>`;
           }).join("");
         }
       }
@@ -3097,6 +3199,8 @@
       updateScoreUI();
       updateLevelBadgeUI();
       loadStory(0, false);
+      // Cek ketersediaan file video per tema di folder /mp4 untuk penanda dropdown
+      probeAllThemeVideos();
       // Tampilkan modal pemilihan level kesulitan saat tampilan awal
       openLevelModal(false);
     }
