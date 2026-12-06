@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1310,35 +1309,175 @@
 
       return `
         <div class="relative w-full">
-          <svg viewBox="0 0 600 175" class="w-full h-36 sm:h-44 block" role="img" aria-label="Ilustrasi cerita ${story.title}">
-            <defs>
-              <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="${p.skyTop}" />
-                <stop offset="100%" stop-color="${p.skyBot}" />
-              </linearGradient>
-            </defs>
-            <rect width="600" height="175" fill="url(#${gradId})" />
-            <!-- Soft clouds & sun -->
-            <circle cx="530" cy="36" r="20" fill="#fde047" opacity="0.85"/>
-            <g fill="#ffffff" opacity="0.8">
-              <circle cx="90" cy="38" r="14"/><circle cx="108" cy="34" r="18"/><circle cx="126" cy="38" r="13"/>
-              <circle cx="380" cy="32" r="12"/><circle cx="396" cy="28" r="15"/><circle cx="412" cy="32" r="11"/>
-            </g>
-            <!-- Ground hill -->
-            <path d="M0 132 Q160 118 320 132 T600 128 L600 175 L0 175 Z" fill="${p.ground}"/>
-            <rect x="0" y="156" width="600" height="19" fill="${p.groundDark}" opacity="0.45"/>
-            ${foreground}
-          </svg>
+          <!-- Embedded Video Player (Otomatis aktif jika video tersedia di root directory atau dipilih lokal) -->
+          <div id="storyVideoWrapper" class="hidden bg-slate-950 w-full">
+            <video id="storyEmbeddedVideo" class="w-full max-h-72 mx-auto block" controls playsinline preload="metadata">
+              Browser Anda tidak mendukung pemutaran video HTML5.
+            </video>
+          </div>
+
+          <!-- Fallback SVG Illustration (Tampil otomatis jika file video belum diunggah) -->
+          <div id="storySvgWrapper" class="w-full">
+            <svg viewBox="0 0 600 175" class="w-full h-36 sm:h-44 block" role="img" aria-label="Ilustrasi cerita ${story.title}">
+              <defs>
+                <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${p.skyTop}" />
+                  <stop offset="100%" stop-color="${p.skyBot}" />
+                </linearGradient>
+              </defs>
+              <rect width="600" height="175" fill="url(#${gradId})" />
+              <!-- Soft clouds & sun -->
+              <circle cx="530" cy="36" r="20" fill="#fde047" opacity="0.85"/>
+              <g fill="#ffffff" opacity="0.8">
+                <circle cx="90" cy="38" r="14"/><circle cx="108" cy="34" r="18"/><circle cx="126" cy="38" r="13"/>
+                <circle cx="380" cy="32" r="12"/><circle cx="396" cy="28" r="15"/><circle cx="412" cy="32" r="11"/>
+              </g>
+              <!-- Ground hill -->
+              <path d="M0 132 Q160 118 320 132 T600 128 L600 175 L0 175 Z" fill="${p.ground}"/>
+              <rect x="0" y="156" width="600" height="19" fill="${p.groundDark}" opacity="0.45"/>
+              ${foreground}
+            </svg>
+          </div>
+
+          <!-- Footer Bar Visualisasi + Pemilih Video Lokal -->
           <div class="bg-white/95 backdrop-blur px-3.5 py-2 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+            <span id="visualModeLabel" class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
               <span>🎨</span> Visualisasi Cerita: <span class="text-slate-700">${story.title}</span>
             </span>
-            <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
-              ${p.badge} • ${story.category}
-            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full" title="Taruh video_${story.id}.mp4 atau ${scene}.mp4 di folder yang sama dengan index.html">
+                ${p.badge} • ${story.category}
+              </span>
+              <label class="text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-0.5 rounded-full cursor-pointer transition flex items-center gap-1" title="Unggah atau uji putar video lokal (.mp4 / .webm)">
+                <span>🎬</span>
+                <span>Pilih Video</span>
+                <input type="file" accept="video/mp4,video/webm,video/ogg" class="hidden" onchange="handleLocalVideoUpload(event, ${story.id})" />
+              </label>
+              <button type="button" id="toggleVisualModeBtn" onclick="toggleStoryVisualMode()" class="hidden text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full cursor-pointer transition">
+                🖼️ Ilustrasi
+              </button>
+            </div>
           </div>
         </div>
       `;
+    }
+
+    const customStoryVideoUrls = {};
+
+    function stopEmbeddedStoryVideo() {
+      const videoEl = document.getElementById("storyEmbeddedVideo");
+      if (videoEl) {
+        try {
+          videoEl.pause();
+        } catch (e) {}
+      }
+    }
+
+    function activateStoryVideoView(story, videoSourceLabel = "Video Cerita") {
+      const videoWrap = document.getElementById("storyVideoWrapper");
+      const svgWrap = document.getElementById("storySvgWrapper");
+      const modeLabel = document.getElementById("visualModeLabel");
+      const toggleBtn = document.getElementById("toggleVisualModeBtn");
+
+      if (videoWrap) videoWrap.classList.remove("hidden");
+      if (svgWrap) svgWrap.classList.add("hidden");
+      if (modeLabel && story) {
+        modeLabel.innerHTML = `<span>🎬</span> ${videoSourceLabel}: <span class="text-slate-700">${story.title}</span>`;
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = "🖼️ Ilustrasi";
+        toggleBtn.classList.remove("hidden");
+      }
+    }
+
+    function toggleStoryVisualMode() {
+      const videoWrap = document.getElementById("storyVideoWrapper");
+      const svgWrap = document.getElementById("storySvgWrapper");
+      const toggleBtn = document.getElementById("toggleVisualModeBtn");
+      if (!videoWrap || !svgWrap || !toggleBtn) return;
+
+      const showingVideo = !videoWrap.classList.contains("hidden");
+      if (showingVideo) {
+        stopEmbeddedStoryVideo();
+        videoWrap.classList.add("hidden");
+        svgWrap.classList.remove("hidden");
+        toggleBtn.textContent = "🎬 Putar Video";
+      } else {
+        svgWrap.classList.add("hidden");
+        videoWrap.classList.remove("hidden");
+        toggleBtn.textContent = "🖼️ Ilustrasi";
+      }
+    }
+
+    function handleLocalVideoUpload(event, storyId) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+
+      if (customStoryVideoUrls[storyId]) {
+        try { URL.revokeObjectURL(customStoryVideoUrls[storyId]); } catch (e) {}
+      }
+      const objectUrl = URL.createObjectURL(file);
+      customStoryVideoUrls[storyId] = objectUrl;
+
+      const story = STORIES[currentStoryIdx];
+      const videoEl = document.getElementById("storyEmbeddedVideo");
+      if (videoEl && story && story.id === storyId) {
+        videoEl.onerror = null;
+        videoEl.onloadedmetadata = null;
+        videoEl.src = objectUrl;
+        videoEl.load();
+        activateStoryVideoView(story, "Video Lokal");
+        showNotification("Video Dimuat!", `File "${file.name}" siap diputar di kolom visualisasi.`, "success", "🎬");
+      }
+    }
+
+    function renderStoryIllustration(story) {
+      const container = document.getElementById("storyIllustrationContainer");
+      if (!container || !story) return;
+
+      stopEmbeddedStoryVideo();
+      container.innerHTML = getSceneIllustrationSvg(story);
+
+      const videoEl = document.getElementById("storyEmbeddedVideo");
+      if (!videoEl) return;
+
+      // 1. Jika pengguna sudah memilih video lokal untuk cerita ini, langsung tampilkan
+      if (customStoryVideoUrls[story.id]) {
+        videoEl.src = customStoryVideoUrls[story.id];
+        videoEl.load();
+        activateStoryVideoView(story, "Video Lokal");
+        return;
+      }
+
+      // 2. Cek otomatis file video di root directory yang sama dengan index.html:
+      //    Prioritas 1: ./video_{id}.mp4 (misal: video_1.mp4)
+      //    Prioritas 2: ./{scene}.mp4    (misal: garden.mp4, library.mp4, bike.mp4)
+      const candidates = [`./video_${story.id}.mp4`, `./${story.scene || "garden"}.mp4`];
+      let attempt = 0;
+
+      const tryNextCandidate = () => {
+        if (attempt >= candidates.length) {
+          videoEl.onerror = null;
+          videoEl.onloadedmetadata = null;
+          videoEl.removeAttribute("src");
+          return; // Tetap tampilkan ilustrasi SVG tanpa pesan error
+        }
+        const currentSrc = candidates[attempt++];
+        videoEl.src = currentSrc;
+        videoEl.load();
+      };
+
+      videoEl.onloadedmetadata = () => {
+        if (STORIES[currentStoryIdx] && STORIES[currentStoryIdx].id === story.id) {
+          activateStoryVideoView(story, "Video Cerita");
+        }
+      };
+
+      videoEl.onerror = () => {
+        tryNextCandidate();
+      };
+
+      tryNextCandidate();
     }
 
     function renderStoryIllustration(story) {
@@ -2509,6 +2648,7 @@
       }
 
       stopStoryReading();
+      stopEmbeddedStoryVideo();
       currentStoryIdx = idx;
 
       const dndFb = document.getElementById("dndFeedback");
@@ -2602,4 +2742,3 @@
   </script>
 </body>
 </html>
-```
